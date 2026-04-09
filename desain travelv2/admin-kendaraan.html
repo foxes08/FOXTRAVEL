@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Velocity Drift | Fleet Management</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Manrope:wght@200..800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#2d2f2f",
+              "on-secondary-container": "#525251",
+              "surface-container-low": "#f0f1f1",
+              "surface-container": "#e7e8e8",
+              "surface-variant": "#dbdddd",
+              "tertiary-fixed-dim": "#efc52b",
+              "on-secondary": "#f5f2f1",
+              "on-surface-variant": "#5a5c5c",
+              "secondary-fixed-dim": "#d6d4d3",
+              "primary-dim": "#7b4000",
+              "surface-container-highest": "#dbdddd",
+              "primary-container": "#fd8b00",
+              "inverse-surface": "#0c0f0f",
+              "tertiary": "#6f5900",
+              "error": "#b02500",
+              "outline-variant": "#acadad",
+              "inverse-on-surface": "#9c9d9d",
+              "tertiary-fixed": "#ffd33a",
+              "secondary-dim": "#504f4f",
+              "inverse-primary": "#fd8b00",
+              "secondary-fixed": "#e4e2e1",
+              "on-primary-fixed-variant": "#512800",
+              "surface-dim": "#d3d5d5",
+              "secondary-container": "#e4e2e1",
+              "on-primary-container": "#442100",
+              "on-secondary-fixed": "#3f3f3f",
+              "tertiary-container": "#ffd33a",
+              "on-tertiary-fixed": "#453600",
+              "on-primary": "#fff0e7",
+              "error-dim": "#b92902",
+              "background": "#f6f6f6",
+              "error-container": "#f95630",
+              "surface-container-high": "#e1e3e3",
+              "on-tertiary": "#fff2d3",
+              "on-error": "#ffefec",
+              "on-primary-fixed": "#180800",
+              "primary-fixed-dim": "#ea8000",
+              "primary": "#8c4a00",
+              "surface": "#f6f6f6",
+              "on-tertiary-container": "#5c4900",
+              "outline": "#767777",
+              "surface-bright": "#f6f6f6",
+              "tertiary-dim": "#614d00",
+              "on-secondary-fixed-variant": "#5c5b5b",
+              "on-surface": "#2d2f2f",
+              "on-error-container": "#520c00",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#fd8b00",
+              "on-tertiary-fixed-variant": "#675200",
+              "surface-tint": "#8c4a00",
+              "secondary": "#5c5b5b"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f6f6f6;
+            color: #2d2f2f;
+        }
+        h1, h2, h3, .font-headline {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 w-64 p-6 flex flex-col gap-8 z-50 bg-zinc-50 dark:bg-zinc-950 border-r border-zinc-200/10 font-['Manrope'] tracking-wide text-sm">
+<div class="flex flex-col gap-1">
+<h1 class="text-xl font-bold text-zinc-900 dark:text-zinc-50">Kinetic Curator</h1>
+<p class="text-xs text-zinc-500 uppercase tracking-widest">Rental Admin</p>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<!-- Active State: Armada (Fleet Management) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white rounded-lg shadow-lg shadow-orange-500/20 scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+                Armada
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+                Pesan
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">star</span>
+                Testimoni
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Pengaturan
+            </a>
+</nav>
+<button class="mt-auto mb-4 bg-orange-600 text-white py-3 rounded-lg font-bold shadow-lg shadow-orange-500/20 active:scale-95 transition-transform">
+            Add New Vehicle
+        </button>
+<div class="border-t border-zinc-200/10 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen pb-20">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 h-16 flex items-center justify-between px-8 z-40 bg-surface/60 backdrop-blur-xl shadow-sm font-['Plus_Jakarta_Sans'] font-semibold">
+<div class="flex items-center gap-4">
+<h2 class="text-2xl font-black italic tracking-tighter text-orange-600">Velocity Drift</h2>
+<div class="h-6 w-px bg-zinc-200 mx-2"></div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 text-sm">search</span>
+<input class="bg-zinc-100 border-none rounded-full py-1.5 pl-10 pr-4 text-xs w-64 focus:ring-2 focus:ring-orange-500/20" placeholder="Cari armada..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-zinc-500">
+<span class="material-symbols-outlined hover:text-orange-500 transition-colors cursor-pointer">notifications</span>
+<span class="material-symbols-outlined hover:text-orange-500 transition-colors cursor-pointer">help</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface leading-none">Admin Profile</p>
+<p class="text-[10px] text-zinc-400">Super Administrator</p>
+</div>
+<img alt="Administrator profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-orange-100" data-alt="close-up portrait of a professional man in a tailored suit with soft studio lighting and a clean grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_1QBidPkvy4Xc71z529XG2bhc9Y7CtCqC6aD946C77MRkAFhAHFCYytKzDBNjjGK-6xebh0aFwLaXWs0tNeAI3VLlvp6GAyyesE7Mur3CuSUQMxF2uO-D_vReGHdXv2QCejuExSsoYjWLN0Khq_6fCYIFRveqODgW8yvJI7EFQAi4lDdyZsMK28AljcfBoGVs1oQ5bSG7UsCzm0El-135rmpX9kywwZmxvTebEF5rDHRfGQfyDWMtny7oEEnDiHNTIGC86jbOAHw"/>
+</div>
+</div>
+</header>
+<!-- Editorial Content Canvas -->
+<div class="pt-24 px-10 space-y-12">
+<!-- Page Header Asymmetry -->
+<section class="flex justify-between items-end">
+<div class="max-w-2xl">
+<span class="text-orange-600 font-bold tracking-[0.2em] text-xs uppercase">Premium Fleet Control</span>
+<h1 class="text-5xl font-black tracking-tight mt-2 leading-[0.9]">MANAJEMEN<br/><span class="text-zinc-300">ARMADA</span></h1>
+<p class="mt-6 text-zinc-500 text-lg leading-relaxed max-w-lg">
+                        Eksplorasi koleksi kendaraan performa tinggi. Kelola ketersediaan, jadwalkan perawatan, dan pantau status operasional secara real-time.
+                    </p>
+</div>
+<div class="flex gap-4">
+<button class="px-8 py-4 bg-surface-container-lowest text-on-surface font-bold rounded-lg shadow-sm border border-outline-variant/15 flex items-center gap-2 hover:bg-zinc-50 transition-all">
+<span class="material-symbols-outlined">filter_list</span>
+                        Filters
+                    </button>
+<button class="px-8 py-4 bg-gradient-to-br from-primary to-primary-container text-white font-bold rounded-lg shadow-lg shadow-orange-500/20 flex items-center gap-2 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+                        Unit Baru
+                    </button>
+</div>
+</section>
+<!-- Status Overview Chips -->
+<section class="flex gap-3">
+<button class="px-6 py-2 bg-primary-container text-on-primary-container font-bold rounded-full text-xs transition-all">Semua (24)</button>
+<button class="px-6 py-2 bg-secondary-container text-on-secondary-container font-medium rounded-full text-xs hover:bg-primary-container/20 transition-all">Available (12)</button>
+<button class="px-6 py-2 bg-secondary-container text-on-secondary-container font-medium rounded-full text-xs hover:bg-primary-container/20 transition-all">Rented (8)</button>
+<button class="px-6 py-2 bg-secondary-container text-on-secondary-container font-medium rounded-full text-xs hover:bg-primary-container/20 transition-all">Maintenance (4)</button>
+</section>
+<!-- Fleet Table (Editorial Style) -->
+<section class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-zinc-50 border-b border-zinc-100">
+<th class="px-8 py-5 text-[10px] uppercase tracking-widest font-black text-zinc-400">Unit Detail</th>
+<th class="px-8 py-5 text-[10px] uppercase tracking-widest font-black text-zinc-400">Plat Nomor</th>
+<th class="px-8 py-5 text-[10px] uppercase tracking-widest font-black text-zinc-400">Harga Harian</th>
+<th class="px-8 py-5 text-[10px] uppercase tracking-widest font-black text-zinc-400">Status</th>
+<th class="px-8 py-5 text-[10px] uppercase tracking-widest font-black text-zinc-400">Jadwal</th>
+<th class="px-8 py-5 text-[10px] uppercase tracking-widest font-black text-zinc-400 text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-zinc-50">
+<!-- Vehicle Item 1 -->
+<tr class="hover:bg-zinc-50/50 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-5">
+<div class="relative w-24 h-16 rounded-lg overflow-hidden bg-zinc-200">
+<img alt="Porsche 911" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="dynamic shot of a black Porsche 911 driving on a coastal road at sunset with motion blur and warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU9cIMiN12Mk-cdGj-cZVKPJXEkOXnV6J7OcHKPKMt_YrFxz1RAFterc5E6hf_ZIZpr6uDPnGLiiru6YTcxoRsvu-X2ErgJiKMKc5hhv29UjoofFb_mEzxBj4ATYTu5lRpb1-fAMs17kDnYyPRueR1MwX7yLB9mrGyhEm2WhUfkbx63dbFCHqiFkACBCc4VqSa9YA_WULYYjclxLBvx4_uSxjD110MJQb29A2Tms8_IQn-6IZozKM9w91pE8O25x_CsD9U6S5wf3U"/>
+</div>
+<div>
+<h4 class="font-headline font-bold text-zinc-900">Porsche 911 Carrera</h4>
+<p class="text-xs text-zinc-400">Sport Performance • 2023</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6 font-mono text-sm font-bold text-zinc-600">B 911 DRI</td>
+<td class="px-8 py-6">
+<p class="text-sm font-black text-orange-600">Rp 4.500.000</p>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 bg-emerald-50 text-emerald-600 text-[10px] font-black uppercase rounded-full">Available</span>
+</td>
+<td class="px-8 py-6">
+<button class="flex items-center gap-1 text-zinc-400 hover:text-orange-600 transition-colors text-xs font-bold">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                                    Lihat Slot
+                                </button>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-orange-50 text-zinc-400 hover:text-orange-600 rounded-lg transition-colors">
+<span class="material-symbols-outlined">edit_square</span>
+</button>
+<button class="p-2 hover:bg-red-50 text-zinc-400 hover:text-red-600 rounded-lg transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Vehicle Item 2 -->
+<tr class="hover:bg-zinc-50/50 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-5">
+<div class="relative w-24 h-16 rounded-lg overflow-hidden bg-zinc-200">
+<img alt="Range Rover Vogue" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="luxury white Range Rover parked in front of a modern architectural villa with soft evening lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDju0O48_Nom30k10t25LUQc4ztAJ3mQS8HoEAIYCGoir5fy9P5zv_vRPldCWiV6cKBti-Qiv9VtaZIVg6jH87DMoWuBDeqAMlRfcqXu9i_UJH1UitMeYv9QH5efM8_Jgu_enNBlruqu0vjg2FzrKj94pzkupufI_AmHOMB8mESOOgY8tCcNF6h3Sj9OQa-PknErNGErIIdyJFU7mphXzvYg0_SrMjQUi_AlRm4ZXcaGnbATKqOefEGE6_AuKhlkOWYXUSc512f_DE"/>
+</div>
+<div>
+<h4 class="font-headline font-bold text-zinc-900">Range Rover Vogue</h4>
+<p class="text-xs text-zinc-400">Luxury SUV • 2022</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6 font-mono text-sm font-bold text-zinc-600">L 4463 VEL</td>
+<td class="px-8 py-6">
+<p class="text-sm font-black text-orange-600">Rp 6.200.000</p>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 bg-orange-50 text-orange-600 text-[10px] font-black uppercase rounded-full">Rented</span>
+</td>
+<td class="px-8 py-6">
+<button class="flex items-center gap-1 text-orange-600 transition-colors text-xs font-bold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+                                    Hingga 24 Okt
+                                </button>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-orange-50 text-zinc-400 hover:text-orange-600 rounded-lg transition-colors">
+<span class="material-symbols-outlined">edit_square</span>
+</button>
+<button class="p-2 hover:bg-red-50 text-zinc-400 hover:text-red-600 rounded-lg transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Vehicle Item 3 -->
+<tr class="hover:bg-zinc-50/50 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-5">
+<div class="relative w-24 h-16 rounded-lg overflow-hidden bg-zinc-200">
+<img alt="Tesla Model S" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="red Tesla Model S charging at a sleek modern supercharger station with clean lines and bright daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANEri2fNlpNv0_67iRwXHm-2Ya3EE-1rRiRaHw_ngXjfWyD_A6vBKxrbc4ooGfSTf3ShmS49Sbj0Y3dL8nVH2xZPn3S3mXjTbYwCrwv5vo8xrTuq3WwjZHs3xe09eznhVrzzJVWxls2_HANxCIFT5I7JbLDhvvTukx_pUvYH5_suicw5Ix7Xf5xSbnkpTCDsRqtbNGLf4t27oraKCdXfV0EhpVas1jLETIJEQGMCP0qIlziAksIxzFxTYfjrGNQ3qchHEi_u_6tRU"/>
+</div>
+<div>
+<h4 class="font-headline font-bold text-zinc-900">Tesla Model S Plaid</h4>
+<p class="text-xs text-zinc-400">Electric Sport • 2024</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6 font-mono text-sm font-bold text-zinc-600">B 1 PLD</td>
+<td class="px-8 py-6">
+<p class="text-sm font-black text-orange-600">Rp 5.100.000</p>
+</td>
+<td class="px-8 py-6">
+<span class="px-3 py-1 bg-zinc-100 text-zinc-500 text-[10px] font-black uppercase rounded-full">Maintenance</span>
+</td>
+<td class="px-8 py-6">
+<button class="flex items-center gap-1 text-zinc-400 hover:text-orange-600 transition-colors text-xs font-bold">
+<span class="material-symbols-outlined text-sm">handyman</span>
+                                    Cek Bengkel
+                                </button>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-orange-50 text-zinc-400 hover:text-orange-600 rounded-lg transition-colors">
+<span class="material-symbols-outlined">edit_square</span>
+</button>
+<button class="p-2 hover:bg-red-50 text-zinc-400 hover:text-red-600 rounded-lg transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<!-- Asymmetric Grid Section: Schedule & Performance -->
+<section class="grid grid-cols-12 gap-10">
+<!-- Availability Calendar Preview -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest p-10 rounded-xl shadow-sm space-y-8">
+<div class="flex justify-between items-center">
+<div>
+<h3 class="text-2xl font-black tracking-tight">Ketersediaan Armada</h3>
+<p class="text-sm text-zinc-400">Oktober 2023 • Tinjauan Bulanan</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 bg-zinc-100 rounded-lg hover:bg-orange-100 transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 bg-zinc-100 rounded-lg hover:bg-orange-100 transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Abstract Calendar Visualization -->
+<div class="grid grid-cols-7 gap-4">
+<div class="text-[10px] uppercase tracking-widest font-black text-zinc-300 text-center">Sun</div>
+<div class="text-[10px] uppercase tracking-widest font-black text-zinc-300 text-center">Mon</div>
+<div class="text-[10px] uppercase tracking-widest font-black text-zinc-300 text-center">Tue</div>
+<div class="text-[10px] uppercase tracking-widest font-black text-zinc-300 text-center">Wed</div>
+<div class="text-[10px] uppercase tracking-widest font-black text-zinc-300 text-center">Thu</div>
+<div class="text-[10px] uppercase tracking-widest font-black text-zinc-300 text-center">Fri</div>
+<div class="text-[10px] uppercase tracking-widest font-black text-zinc-300 text-center">Sat</div>
+<!-- Empty Spacer Days -->
+<div class="h-20 rounded-lg bg-zinc-50/50"></div>
+<div class="h-20 rounded-lg bg-zinc-50/50"></div>
+<!-- Sample Active Days -->
+<div class="relative h-20 rounded-lg bg-emerald-50 border border-emerald-100 p-2 overflow-hidden">
+<span class="text-xs font-bold text-emerald-800">1</span>
+<div class="absolute bottom-1 right-1 flex gap-0.5">
+<div class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></div>
+<div class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></div>
+</div>
+</div>
+<div class="relative h-20 rounded-lg bg-orange-50 border border-orange-100 p-2 overflow-hidden">
+<span class="text-xs font-bold text-orange-800">2</span>
+<div class="absolute inset-x-0 bottom-0 h-1 bg-orange-200"></div>
+</div>
+<div class="relative h-20 rounded-lg bg-surface p-2">
+<span class="text-xs font-bold text-zinc-400">3</span>
+</div>
+<div class="relative h-20 rounded-lg bg-zinc-500 text-white p-2 flex flex-col justify-between">
+<span class="text-xs font-bold">4</span>
+<p class="text-[8px] font-black uppercase">Vogue Booking</p>
+</div>
+<div class="relative h-20 rounded-lg bg-surface p-2">
+<span class="text-xs font-bold text-zinc-400">5</span>
+</div>
+<!-- More days simplified for design mockup -->
+<div class="h-20 rounded-lg bg-surface p-2"><span class="text-xs font-bold text-zinc-400">6</span></div>
+<div class="h-20 rounded-lg bg-surface p-2"><span class="text-xs font-bold text-zinc-400">7</span></div>
+<div class="h-20 rounded-lg bg-surface p-2"><span class="text-xs font-bold text-zinc-400">8</span></div>
+<div class="h-20 rounded-lg bg-surface p-2"><span class="text-xs font-bold text-zinc-400">9</span></div>
+<div class="h-20 rounded-lg bg-surface p-2"><span class="text-xs font-bold text-zinc-400">10</span></div>
+<div class="h-20 rounded-lg bg-surface p-2"><span class="text-xs font-bold text-zinc-400">11</span></div>
+<div class="h-20 rounded-lg bg-surface p-2"><span class="text-xs font-bold text-zinc-400">12</span></div>
+</div>
+</div>
+<!-- Right Sidebar Cards -->
+<div class="col-span-12 lg:col-span-5 space-y-6">
+<div class="bg-zinc-900 text-white p-10 rounded-xl relative overflow-hidden group">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-orange-500 text-4xl mb-4">analytics</span>
+<h3 class="text-2xl font-bold tracking-tight">Utilisasi Armada</h3>
+<div class="mt-6 flex items-end gap-2">
+<span class="text-5xl font-black">84%</span>
+<span class="text-orange-500 font-bold mb-1">+12% Bulan ini</span>
+</div>
+<p class="mt-4 text-zinc-400 text-sm leading-relaxed">Peningkatan signifikan pada kategori mobil sport selama akhir pekan.</p>
+</div>
+<!-- Abstract Design Element -->
+<div class="absolute -right-10 -bottom-10 w-48 h-48 bg-orange-600/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
+</div>
+<div class="bg-orange-100 p-8 rounded-xl flex items-center gap-6">
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-orange-600 shadow-sm">
+<span class="material-symbols-outlined text-3xl">build</span>
+</div>
+<div>
+<h4 class="font-bold text-orange-950">Jadwal Perawatan</h4>
+<p class="text-xs text-orange-800/60 mt-1">3 Unit membutuhkan servis rutin dalam 7 hari kedepan.</p>
+<button class="mt-3 text-orange-600 font-black text-[10px] uppercase tracking-widest border-b-2 border-orange-300">Lihat Detail</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Contextual FAB (Only for Fleet List Management) -->
+<button class="fixed right-10 bottom-10 w-16 h-16 bg-orange-600 text-white rounded-full shadow-2xl shadow-orange-500/40 flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</body></html>

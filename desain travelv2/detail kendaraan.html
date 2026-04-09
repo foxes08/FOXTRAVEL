@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KINETIC - Vehicle Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed": "#3f3f3f",
+              "secondary": "#5c5b5b",
+              "surface-dim": "#d3d5d5",
+              "surface-container-high": "#e1e3e3",
+              "secondary-dim": "#504f4f",
+              "on-tertiary-container": "#5c4900",
+              "primary-fixed-dim": "#ea8000",
+              "tertiary": "#6f5900",
+              "tertiary-container": "#ffd33a",
+              "secondary-container": "#e4e2e1",
+              "surface-tint": "#8c4a00",
+              "surface-container-low": "#f0f1f1",
+              "on-secondary-container": "#525251",
+              "inverse-on-surface": "#9c9d9d",
+              "on-primary": "#fff0e7",
+              "surface-bright": "#f6f6f6",
+              "error-container": "#f95630",
+              "primary": "#8c4a00",
+              "on-tertiary-fixed-variant": "#675200",
+              "inverse-surface": "#0c0f0f",
+              "on-secondary": "#f5f2f1",
+              "outline-variant": "#acadad",
+              "on-primary-container": "#442100",
+              "surface-container-highest": "#dbdddd",
+              "secondary-fixed-dim": "#d6d4d3",
+              "primary-container": "#fd8b00",
+              "surface-container": "#e7e8e8",
+              "primary-fixed": "#fd8b00",
+              "outline": "#767777",
+              "surface-container-lowest": "#ffffff",
+              "inverse-primary": "#fd8b00",
+              "background": "#f6f6f6",
+              "tertiary-fixed": "#ffd33a",
+              "on-primary-fixed-variant": "#512800",
+              "secondary-fixed": "#e4e2e1",
+              "on-error": "#ffefec",
+              "on-error-container": "#520c00",
+              "tertiary-fixed-dim": "#efc52b",
+              "primary-dim": "#7b4000",
+              "error": "#b02500",
+              "on-tertiary-fixed": "#453600",
+              "surface": "#f6f6f6",
+              "on-surface": "#2d2f2f",
+              "tertiary-dim": "#614d00",
+              "on-primary-fixed": "#180800",
+              "error-dim": "#b92902",
+              "on-background": "#2d2f2f",
+              "on-secondary-fixed-variant": "#5c5b5b",
+              "on-surface-variant": "#5a5c5c",
+              "surface-variant": "#dbdddd",
+              "on-tertiary": "#fff2d3"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .tonal-shift { background-color: #f0f1f1; }
+      .glass-nav { background-color: rgba(246, 246, 246, 0.6); backdrop-filter: blur(20px); }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 glass-nav shadow-sm shadow-zinc-900/5">
+<div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-4">
+<div class="text-2xl font-black italic tracking-tighter text-zinc-900">KINETIC</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-zinc-600 hover:text-orange-600 transition-colors font-headline font-bold tracking-tight" href="#">Beranda</a>
+<a class="text-orange-600 border-b-2 border-orange-600 pb-1 font-headline font-bold tracking-tight" href="#">Kendaraan</a>
+<a class="text-zinc-600 hover:text-orange-600 transition-colors font-headline font-bold tracking-tight" href="#">Tentang</a>
+<a class="text-zinc-600 hover:text-orange-600 transition-colors font-headline font-bold tracking-tight" href="#">Kontak</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-bold hover:opacity-80 transition-all duration-300 scale-95 active:scale-90 font-headline">Sewa Sekarang</button>
+</div>
+</nav>
+<main class="pt-24 pb-20">
+<!-- Hero Gallery Section (Modified for cleaner prominent focus) -->
+<section class="max-w-7xl mx-auto px-8 mb-16">
+<div class="grid grid-cols-12 gap-6 h-[600px]">
+<!-- Main Full-Width Vehicle Area -->
+<div class="col-span-12 relative overflow-hidden rounded-2xl group">
+<img alt="Porsche 911 GT3" class="w-full h-full object-cover transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2BfQtHtyt4-s5IrQZO2MHM6bZUCqST6H_KfPSfIY2YRc1i4e_GzhIpbZTavE9AkFKnMVKMMxB5PIho72cKgV3STG9oNnW8tVm6sPgTQKFrVlk3ZeEWbQuKEo6cH6YCLXLqvlpIyf7QZNRLxZxUS_diEj9F2TDgLMwudayWDzr6h8SnVR-tueqybMIHQGzxf9tLRvN6Dd-SpRWEd1Zuoh1FZazuDgWbi8ZS5-sy0G5yPzOS_dQAzlEtPFrQ2wfqF6mJ8_kbSLLtVg"/>
+<!-- Slider Arrows -->
+<button class="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white/40">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white/40">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<!-- Slider Dots/Pagination -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-10">
+<div class="w-3 h-3 rounded-full bg-white shadow-sm"></div>
+<div class="w-3 h-3 rounded-full bg-white/40 shadow-sm hover:bg-white/60 cursor-pointer"></div>
+<div class="w-3 h-3 rounded-full bg-white/40 shadow-sm hover:bg-white/60 cursor-pointer"></div>
+</div>
+<div class="absolute top-8 left-8 bg-surface-container-lowest/90 backdrop-blur-md px-5 py-2.5 rounded-full shadow-lg">
+<span class="text-xs font-bold uppercase tracking-widest text-primary">Tampilan Utama</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Content Area -->
+<section class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-3 gap-16 items-start">
+<div class="lg:col-span-2">
+<div class="mb-8">
+<div class="flex items-center gap-4 mb-4">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase">Tersedia</span>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-sm">4.9 (120 Ulasan)</span>
+</div>
+</div>
+<h1 class="text-6xl font-extrabold font-headline tracking-tighter text-on-surface mb-2">Porsche 911 GT3 RS</h1>
+<p class="text-xl text-on-surface-variant max-w-2xl leading-relaxed">
+                        Pengalaman berkendara murni dengan performa lintasan balap yang legal untuk jalan raya. Rasakan presisi teknik Jerman terbaik.
+                    </p>
+</div>
+<!-- Bento Grid Specifications -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-3">speed</span>
+<div class="text-xs text-on-surface-variant font-bold uppercase tracking-wider mb-1">Mesin</div>
+<div class="font-bold text-lg">4.0L H6</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-3">settings_input_component</span>
+<div class="text-xs text-on-surface-variant font-bold uppercase tracking-wider mb-1">Transmisi</div>
+<div class="font-bold text-lg">7-Speed PDK</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-3">local_fire_department</span>
+<div class="text-xs text-on-surface-variant font-bold uppercase tracking-wider mb-1">Tenaga</div>
+<div class="font-bold text-lg">518 HP</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-3">chair</span>
+<div class="text-xs text-on-surface-variant font-bold uppercase tracking-wider mb-1">Kapasitas</div>
+<div class="font-bold text-lg">2 Kursi</div>
+</div>
+</div>
+<!-- Detailed Specs -->
+<div class="space-y-8">
+<h3 class="text-2xl font-bold font-headline">Informasi Detail</h3>
+<div class="grid md:grid-cols-2 gap-y-6 gap-x-12">
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/20">
+<span class="text-on-surface-variant">Konsumsi Bahan Bakar</span>
+<span class="font-bold">13.4 L/100km</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/20">
+<span class="text-on-surface-variant">Jenis Bahan Bakar</span>
+<span class="font-bold">Pertamax Turbo</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/20">
+<span class="text-on-surface-variant">Air Conditioning</span>
+<span class="font-bold text-primary">Dual Zone Auto</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/20">
+<span class="text-on-surface-variant">Entertainment</span>
+<span class="font-bold">Bose Surround Sound</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Booking Sidebar -->
+<aside class="sticky top-28 space-y-6">
+<!-- Pricing Card -->
+<div class="bg-white p-8 rounded-2xl shadow-xl shadow-zinc-900/5 border border-outline-variant/10">
+<div class="mb-8 text-center lg:text-left">
+<div class="text-on-surface-variant text-xs font-bold uppercase tracking-[0.2em] mb-2">Biaya Sewa</div>
+<div class="flex items-baseline justify-center lg:justify-start gap-2">
+<span class="text-5xl font-black text-on-surface tracking-tighter">Rp 8.5M</span>
+<span class="text-on-surface-variant font-semibold">/hari</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-4 bg-emerald-50 rounded-xl mb-8 border border-emerald-100">
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+<p class="text-sm font-bold text-emerald-900">Unit Tersedia Hari Ini</p>
+</div>
+<a class="flex items-center justify-center gap-3 w-full bg-zinc-900 text-white py-5 rounded-xl font-bold font-headline text-lg hover:bg-black transition-all active:scale-[0.98] shadow-xl shadow-zinc-900/20" href="https://wa.me/628123456789?text=Halo,%20saya%20tertarik%20menyewa%20Porsche%20911%20GT3%20RS.%20Apakah%20unit%20tersedia?">
+<span class="material-symbols-outlined text-emerald-400">chat</span>
+                        Sewa via WhatsApp
+                    </a>
+<p class="text-center text-[11px] text-on-surface-variant mt-6 leading-relaxed opacity-70">
+                        *Syarat dan ketentuan berlaku. Pengambilan kendaraan memerlukan dokumen identitas resmi &amp; SIM yang valid.
+                    </p>
+</div>
+<!-- Secondary Visual Context (Alternative view integrated next to pricing) -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl text-center border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-2">verified_user</span>
+<div class="text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant">Asuransi All-Risk</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl text-center border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-2">support_agent</span>
+<div class="text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant">Bantuan 24/7</div>
+</div>
+</div>
+</aside>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-zinc-900 py-20 text-white">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-16">
+<div class="md:col-span-1">
+<span class="text-xl font-black text-white mb-4 block font-headline italic">KINETIC</span>
+<p class="text-zinc-400 text-sm leading-relaxed mb-6 font-body">Kurator kendaraan premium pilihan untuk pengalaman berkendara yang tak terlupakan.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">share</span>
+</a>
+<a class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">mail</span>
+</a>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="font-label text-sm uppercase tracking-widest font-bold text-white mb-6">Navigasi</h4>
+<ul class="space-y-3">
+<li><a class="text-zinc-400 hover:text-white text-sm font-body transition-colors" href="#">Beranda</a></li>
+<li><a class="text-zinc-400 hover:text-white text-sm font-body transition-colors" href="#">Kendaraan</a></li>
+<li><a class="text-zinc-400 hover:text-white text-sm font-body transition-colors" href="#">Tentang Kami</a></li>
+<li><a class="text-zinc-400 hover:text-white text-sm font-body transition-colors" href="#">Kontak</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-label text-sm uppercase tracking-widest font-bold text-white mb-6">Legalitas</h4>
+<ul class="space-y-3">
+<li><a class="text-zinc-400 hover:text-white text-sm font-body transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-zinc-400 hover:text-white text-sm font-body transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-zinc-400 hover:text-white text-sm font-body transition-colors" href="#">Cookies Policy</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-label text-sm uppercase tracking-widest font-bold text-white mb-6">Hubungi Kami</h4>
+<div class="text-sm text-zinc-400 space-y-3 font-body">
+<p class="flex items-center gap-2"><span class="material-symbols-outlined text-base">location_on</span> Jakarta Selatan, Indonesia</p>
+<p class="flex items-center gap-2"><span class="material-symbols-outlined text-base">call</span> +62 812 3456 7890</p>
+<p class="flex items-center gap-2"><span class="material-symbols-outlined text-base">schedule</span> Setiap Hari: 08:00 - 20:00</p>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-white/10">
+<p class="text-zinc-500 text-xs font-label tracking-widest uppercase">© 2024 Kinetic Curator. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

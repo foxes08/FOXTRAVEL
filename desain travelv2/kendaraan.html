@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#FF8C00",
+              "on-primary": "#ffffff",
+              "surface": "#ffffff",
+              "on-surface": "#121212",
+              "on-surface-variant": "#666666",
+              "outline-variant": "#e5e7eb",
+              "primary-container": "#FF8C00",
+              "on-primary-container": "#ffffff",
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1.25rem", "2xl": "2rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-overlay {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .vehicle-card:hover .info-panel {
+            transform: translateY(0);
+        }
+        .vehicle-card .info-panel {
+            transform: translateY(10px);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 font-body text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-zinc-100">
+<div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
+<span class="text-2xl font-black italic tracking-tighter text-zinc-900">KINETIC</span>
+<div class="hidden md:flex items-center gap-10">
+<a class="font-['Plus_Jakarta_Sans'] text-sm font-bold tracking-tight text-zinc-500 hover:text-primary transition-colors" href="#">Beranda</a>
+<a class="font-['Plus_Jakarta_Sans'] text-sm font-bold tracking-tight text-primary border-b-2 border-primary pb-1" href="#">Kendaraan</a>
+<a class="font-['Plus_Jakarta_Sans'] text-sm font-bold tracking-tight text-zinc-500 hover:text-primary transition-colors" href="#">Tentang</a>
+<a class="font-['Plus_Jakarta_Sans'] text-sm font-bold tracking-tight text-zinc-500 hover:text-primary transition-colors" href="#">Kontak</a>
+</div>
+<button class="bg-primary text-white px-8 py-3 rounded-full text-sm font-bold tracking-tight hover:brightness-110 transition-all active:scale-95 shadow-lg shadow-primary/20">
+                Sewa Sekarang
+            </button>
+</div>
+</nav>
+<main class="pt-32 pb-24">
+<!-- Split Header Section -->
+<header class="max-w-7xl mx-auto px-8 mb-16">
+<div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-16 border-b border-zinc-200 pb-16">
+<div>
+<span class="text-primary font-bold tracking-[0.3em] uppercase text-[10px] mb-6 block px-3 py-1 border border-primary/20 w-fit rounded-full bg-primary/5">Premium Rental</span>
+<h1 class="text-6xl md:text-8xl font-headline font-extrabold tracking-tighter text-zinc-900 leading-[0.85] mb-8">
+                        Daftar<br/><span class="text-primary italic">Armada</span>
+</h1>
+</div>
+<div class="space-y-6">
+<p class="text-zinc-500 font-medium text-lg leading-relaxed max-w-md">
+                        Temukan kendaraan impian Anda dari koleksi kurasi terbaik kami. Mulai dari mobil sport eksotis hingga SUV tangguh untuk petualangan Anda.
+                    </p>
+<div class="flex items-center gap-8">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-white bg-zinc-200"></div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-zinc-300"></div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-zinc-400"></div>
+</div>
+<span class="text-xs font-bold text-zinc-400 uppercase tracking-widest">+500 Happy Clients</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Horizontal Filter Bar -->
+<section class="max-w-7xl mx-auto px-8 mb-12">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white p-4 rounded-2xl border border-zinc-100 shadow-sm">
+<div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
+<button class="whitespace-nowrap px-6 py-2.5 bg-zinc-900 text-white rounded-xl text-xs font-bold transition-all">Semua Armada</button>
+<button class="whitespace-nowrap px-6 py-2.5 text-zinc-500 hover:bg-zinc-50 rounded-xl text-xs font-bold transition-all">Mobil Mewah</button>
+<button class="whitespace-nowrap px-6 py-2.5 text-zinc-500 hover:bg-zinc-50 rounded-xl text-xs font-bold transition-all">SUV &amp; Offroad</button>
+<button class="whitespace-nowrap px-6 py-2.5 text-zinc-500 hover:bg-zinc-50 rounded-xl text-xs font-bold transition-all">Motor Premium</button>
+</div>
+<div class="flex items-center gap-4 border-l border-zinc-100 pl-4">
+<div class="relative">
+<select class="appearance-none bg-transparent pl-4 pr-10 py-2.5 text-xs font-bold text-zinc-600 border-none focus:ring-0 cursor-pointer">
+<option>Urutkan: Terpopuler</option>
+<option>Harga: Terendah</option>
+<option>Harga: Tertinggi</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none text-base">expand_more</span>
+</div>
+<button class="p-2.5 hover:bg-zinc-50 rounded-xl transition-colors">
+<span class="material-symbols-outlined text-zinc-600">tune</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Full Width Grid -->
+<section class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Vehicle Card 1 -->
+<div class="vehicle-card group relative bg-white rounded-3xl overflow-hidden border border-zinc-100 hover:border-primary/30 transition-all duration-500 hover:shadow-2xl hover:shadow-zinc-200/50">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" data-alt="Modern dark gray luxury sports sedan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPAUdjbsbxSiN7-A9NvVvxJ6gQqsph029uGz7bqKMAbI5zHcayHET1PV01XCd-GxRiEEKhcqBtKe0eNPeEuamqPwIXvdTNySabQAm6ghLwmfUh9cktN1_JtyVWpP7lklseLCzYXGUJofp1PTcA2KVHUe3zhqWMbyaz_FMU2cJREx7z60NiLO-odsJ0Lcz3_sCtinukcWZLf86qasHbZYnrd9g9j45bjqhGg9qppukB4-EbyrP5XrDBs_AE6Qn8UziMu12PJbp_R-o"/>
+<div class="absolute top-5 right-5">
+<span class="px-3 py-1 bg-white/90 backdrop-blur text-[10px] font-black uppercase tracking-widest rounded-lg border border-white/20">Porsche</span>
+</div>
+</div>
+<div class="info-panel relative p-8">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-headline font-extrabold text-zinc-900 group-hover:text-primary transition-colors">Carrera S</h3>
+<p class="text-zinc-400 text-[10px] font-bold uppercase tracking-widest mt-1">Sport Luxury</p>
+</div>
+<div class="text-right">
+<span class="text-primary font-black text-xl leading-none">Rp 2.5jt</span>
+<span class="block text-[8px] font-bold text-zinc-400 uppercase tracking-tighter">/ hari</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-6 border-t border-zinc-50">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-zinc-50 flex items-center justify-center border border-zinc-100">
+<span class="material-symbols-outlined text-sm text-primary">airline_seat_recline_extra</span>
+</div>
+<span class="text-[10px] font-bold text-zinc-600">2 Seats</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-zinc-50 flex items-center justify-center border border-zinc-100">
+<span class="material-symbols-outlined text-sm text-primary">settings_input_component</span>
+</div>
+<span class="text-[10px] font-bold text-zinc-600">Automatic</span>
+</div>
+</div>
+</div>
+<a class="absolute inset-0 z-10" href="#"></a>
+</div>
+<!-- Vehicle Card 2 -->
+<div class="vehicle-card group relative bg-white rounded-3xl overflow-hidden border border-zinc-100 hover:border-primary/30 transition-all duration-500 hover:shadow-2xl hover:shadow-zinc-200/50">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" data-alt="Sturdy white modern SUV" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5WZdq3a3r_eh689GWXfxmDTaVJxL7z2viDNulhK67079CmoUv043gErqNC5pIxuDZXnzCiG-Zop60k-Is6xnA2qzs296BkDd35SKHWkg5HG6M_jNfSHqN2m9RUaZ9MWH5omuSpmV29RR3WZCS5ybtDDSyfI88tzyXmyqA_5fEerH38oYr3qpXvMb5C55aBjkZ0PEh73bjsUvj9C8Mj_EJf10uhe3E92fcItGTl1wd-Cxda3TFH2tpAR0JOXS2XNErmFyDhaa8-LM"/>
+<div class="absolute top-5 right-5">
+<span class="px-3 py-1 bg-zinc-900/90 text-white text-[10px] font-black uppercase tracking-widest rounded-lg">Land Rover</span>
+</div>
+</div>
+<div class="info-panel relative p-8">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-headline font-extrabold text-zinc-900 group-hover:text-primary transition-colors">Defender</h3>
+<p class="text-zinc-400 text-[10px] font-bold uppercase tracking-widest mt-1">Adventure SUV</p>
+</div>
+<div class="text-right">
+<span class="text-primary font-black text-xl leading-none">Rp 1.8jt</span>
+<span class="block text-[8px] font-bold text-zinc-400 uppercase tracking-tighter">/ hari</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-6 border-t border-zinc-50">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-zinc-50 flex items-center justify-center border border-zinc-100">
+<span class="material-symbols-outlined text-sm text-primary">airline_seat_recline_extra</span>
+</div>
+<span class="text-[10px] font-bold text-zinc-600">7 Seats</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-zinc-50 flex items-center justify-center border border-zinc-100">
+<span class="material-symbols-outlined text-sm text-primary">grid_4x4</span>
+</div>
+<span class="text-[10px] font-bold text-zinc-600">4x4 WD</span>
+</div>
+</div>
+</div>
+<a class="absolute inset-0 z-10" href="#"></a>
+</div>
+<!-- Vehicle Card 3 -->
+<div class="vehicle-card group relative bg-white rounded-3xl overflow-hidden border border-zinc-100 hover:border-primary/30 transition-all duration-500 hover:shadow-2xl hover:shadow-zinc-200/50">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" data-alt="Spacious blue family minivan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQjhOZD1YMXbtstOK6744hMh_hLkEqWxuVBurcXh56_yxJ-AK712KGJnK9Sss8-9bzJ7osSmzlun76mXm49XsbtHOTYB2NOaK3JZpU5ZqbcOz4QkcK4OLEyXpaP5q3DSuaZH5QYs-uXEx19QSVfyrK0UooaBEXeLMdWdiQGd1T9CXsEAVMNJYWvcdEi13Z0on__cWUeGZu0oUKvT_Aad3m6il4H5YyJcaws7H2K9EBrXyQuokRG3i9AbLCsJ4ENaUPZ5B9dg2Q5H8"/>
+<div class="absolute top-5 right-5">
+<span class="px-3 py-1 bg-white/90 backdrop-blur text-[10px] font-black uppercase tracking-widest rounded-lg border border-white/20">Toyota</span>
+</div>
+</div>
+<div class="info-panel relative p-8">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-headline font-extrabold text-zinc-900 group-hover:text-primary transition-colors">Alphard</h3>
+<p class="text-zinc-400 text-[10px] font-bold uppercase tracking-widest mt-1">Premium MPV</p>
+</div>
+<div class="text-right">
+<span class="text-primary font-black text-xl leading-none">Rp 1.5jt</span>
+<span class="block text-[8px] font-bold text-zinc-400 uppercase tracking-tighter">/ hari</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-6 border-t border-zinc-50">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-zinc-50 flex items-center justify-center border border-zinc-100">
+<span class="material-symbols-outlined text-sm text-primary">airline_seat_recline_extra</span>
+</div>
+<span class="text-[10px] font-bold text-zinc-600">7 Seats</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-zinc-50 flex items-center justify-center border border-zinc-100">
+<span class="material-symbols-outlined text-sm text-primary">local_cafe</span>
+</div>
+<span class="text-[10px] font-bold text-zinc-600">Luxury</span>
+</div>
+</div>
+</div>
+<a class="absolute inset-0 z-10" href="#"></a>
+</div>
+<!-- Vehicle Card 4 -->
+<div class="vehicle-card group relative bg-white rounded-3xl overflow-hidden border border-zinc-100 hover:border-primary/30 transition-all duration-500 hover:shadow-2xl hover:shadow-zinc-200/50">
+<div class="aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" data-alt="Sleek black high-performance motorcycle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAf9QDWrePdkrGe9qjcgS6-Z5kuR4mbBW6vAlXgDs2_8DBrTDoyEE4qMuaiolfZcZJoPorShF32sCgf448o6csWm-3Wn761NKsOFTDZ8g-G79qQMFDt3CyxVvi_If_V-w1-3yf-L-sQ8RehJOk1GvnSNXQayQRpsjrg4mqo0FDbjPCfk22HzcAI25Z2K3MnsUGWk83aqVeFOxcrxd3aeKJdSN2IXZw3aa--LAMfj1_Af_928iyF2Q2VpsS2UDqBFviWV6emYw2pZU"/>
+<div class="absolute top-5 right-5">
+<span class="px-3 py-1 bg-white/90 backdrop-blur text-[10px] font-black uppercase tracking-widest rounded-lg border border-white/20">Harley</span>
+</div>
+</div>
+<div class="info-panel relative p-8">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-xl font-headline font-extrabold text-zinc-900 group-hover:text-primary transition-colors">V-Twin</h3>
+<p class="text-zinc-400 text-[10px] font-bold uppercase tracking-widest mt-1">Cruiser Bike</p>
+</div>
+<div class="text-right">
+<span class="text-primary font-black text-xl leading-none">Rp 900rb</span>
+<span class="block text-[8px] font-bold text-zinc-400 uppercase tracking-tighter">/ hari</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-6 border-t border-zinc-50">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-zinc-50 flex items-center justify-center border border-zinc-100">
+<span class="material-symbols-outlined text-sm text-primary">airline_seat_recline_extra</span>
+</div>
+<span class="text-[10px] font-bold text-zinc-600">2 Seats</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-zinc-50 flex items-center justify-center border border-zinc-100">
+<span class="material-symbols-outlined text-sm text-primary">bolt</span>
+</div>
+<span class="text-[10px] font-bold text-zinc-600">High Torque</span>
+</div>
+</div>
+</div>
+<a class="absolute inset-0 z-10" href="#"></a>
+</div>
+<!-- More slots could be added here for a 3xN grid -->
+</div>
+<!-- Enhanced Pagination -->
+<div class="mt-24 flex flex-col items-center gap-6">
+<button class="group relative flex items-center gap-4 bg-zinc-900 text-white px-12 py-5 rounded-2xl hover:bg-primary transition-all duration-300 shadow-xl shadow-zinc-200">
+<span class="font-headline font-bold text-sm uppercase tracking-widest">Eksplor Lebih Lanjut</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+</button>
+<p class="text-zinc-400 text-xs font-bold uppercase tracking-[0.2em]">Menampilkan 4 dari 32 Armada</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full pt-24 pb-12 bg-zinc-950 text-white">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-20">
+<div class="md:col-span-1">
+<span class="text-2xl font-black italic tracking-tighter mb-8 block text-white">KINETIC</span>
+<p class="text-zinc-500 font-body text-sm leading-relaxed mb-8">Kurator armada premium untuk pengalaman berkendara yang tak terlupakan. Kecepatan, kenyamanan, dan prestise.</p>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-lg">share</span>
+</div>
+<div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-lg">public</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-1">
+<h4 class="font-headline text-[10px] uppercase tracking-[0.25em] font-bold text-zinc-600 mb-10">Navigation</h4>
+<ul class="space-y-4">
+<li><a class="text-zinc-400 text-sm hover:text-white transition-colors block" href="#">Beranda</a></li>
+<li><a class="text-primary text-sm font-bold block" href="#">Kendaraan</a></li>
+<li><a class="text-zinc-400 text-sm hover:text-white transition-colors block" href="#">Tentang</a></li>
+<li><a class="text-zinc-400 text-sm hover:text-white transition-colors block" href="#">Kontak</a></li>
+</ul>
+</div>
+<div class="md:col-span-1">
+<h4 class="font-headline text-[10px] uppercase tracking-[0.25em] font-bold text-zinc-600 mb-10">Informasi</h4>
+<ul class="space-y-4">
+<li><a class="text-zinc-400 text-sm hover:text-white transition-colors block" href="#">Syarat &amp; Ketentuan</a></li>
+<li><a class="text-zinc-400 text-sm hover:text-white transition-colors block" href="#">Kebijakan Privasi</a></li>
+<li><a class="text-zinc-400 text-sm hover:text-white transition-colors block" href="#">Bantuan Layanan</a></li>
+</ul>
+</div>
+<div class="md:col-span-1">
+<h4 class="font-headline text-[10px] uppercase tracking-[0.25em] font-bold text-zinc-600 mb-10">Kontak Kami</h4>
+<ul class="space-y-6 text-zinc-400 text-sm">
+<li class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">mail</span>
+                        hello@kinetic.com
+                    </li>
+<li class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">call</span>
+                        +62 812 3456 7890
+                    </li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">location_on</span>
+                        Jl. Automotive No. 88, Jakarta Selatan
+                    </li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-24 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between gap-6">
+<span class="font-body text-[10px] uppercase tracking-[0.2em] text-zinc-600">© 2024 Kinetic Curator. All rights reserved.</span>
+<div class="flex gap-8">
+<a class="font-body text-[10px] uppercase tracking-[0.2em] text-zinc-600 hover:text-white" href="#">Privacy Policy</a>
+<a class="font-body text-[10px] uppercase tracking-[0.2em] text-zinc-600 hover:text-white" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</body></html>

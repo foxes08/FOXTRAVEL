@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Velocity Drift | Kinetic Curator Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#2d2f2f",
+              "on-secondary-container": "#525251",
+              "surface-container-low": "#f0f1f1",
+              "surface-container": "#e7e8e8",
+              "surface-variant": "#dbdddd",
+              "tertiary-fixed-dim": "#efc52b",
+              "on-secondary": "#f5f2f1",
+              "on-surface-variant": "#5a5c5c",
+              "secondary-fixed-dim": "#d6d4d3",
+              "primary-dim": "#7b4000",
+              "surface-container-highest": "#dbdddd",
+              "primary-container": "#fd8b00",
+              "inverse-surface": "#0c0f0f",
+              "tertiary": "#6f5900",
+              "error": "#b02500",
+              "outline-variant": "#acadad",
+              "inverse-on-surface": "#9c9d9d",
+              "tertiary-fixed": "#ffd33a",
+              "secondary-dim": "#504f4f",
+              "inverse-primary": "#fd8b00",
+              "secondary-fixed": "#e4e2e1",
+              "on-primary-fixed-variant": "#512800",
+              "surface-dim": "#d3d5d5",
+              "secondary-container": "#e4e2e1",
+              "on-primary-container": "#442100",
+              "on-secondary-fixed": "#3f3f3f",
+              "tertiary-container": "#ffd33a",
+              "on-tertiary-fixed": "#453600",
+              "on-primary": "#fff0e7",
+              "error-dim": "#b92902",
+              "background": "#f6f6f6",
+              "error-container": "#f95630",
+              "surface-container-high": "#e1e3e3",
+              "on-tertiary": "#fff2d3",
+              "on-error": "#ffefec",
+              "on-primary-fixed": "#180800",
+              "primary-fixed-dim": "#ea8000",
+              "primary": "#8c4a00",
+              "surface": "#f6f6f6",
+              "on-tertiary-container": "#5c4900",
+              "outline": "#767777",
+              "surface-bright": "#f6f6f6",
+              "tertiary-dim": "#614d00",
+              "on-secondary-fixed-variant": "#5c5b5b",
+              "on-surface": "#2d2f2f",
+              "on-error-container": "#520c00",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#fd8b00",
+              "on-tertiary-fixed-variant": "#675200",
+              "surface-tint": "#8c4a00",
+              "secondary": "#5c5b5b"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f6f6f6;
+            color: #2d2f2f;
+        }
+        .font-headline {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 bottom-0 w-64 p-6 flex flex-col gap-8 z-50 bg-zinc-50 dark:bg-zinc-950 border-r border-zinc-200/10 shadow-none font-['Manrope'] tracking-wide text-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-zinc-900 dark:text-zinc-50 leading-tight">Kinetic Curator</h1>
+<p class="text-xs text-zinc-500 font-medium">Rental Admin</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white rounded-lg shadow-lg shadow-orange-500/20 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span>Armada</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span>Pesan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+<span>Testimoni</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-zinc-200/10">
+<button class="w-full mb-6 bg-primary text-on-primary py-3 px-4 rounded-lg font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Add New Vehicle
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 h-16 flex items-center justify-between px-8 z-40 bg-surface/60 dark:bg-zinc-900/60 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400">search</span>
+<input class="w-full bg-surface-container-high/50 border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary-container text-sm" placeholder="Search analytics or rentals..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 border-r border-zinc-200 pr-6 h-8">
+<button class="text-zinc-500 hover:text-orange-600 transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-zinc-500 hover:text-orange-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-bold text-on-surface">Alex Rivera</p>
+<p class="text-xs text-on-surface-variant">Fleet Manager</p>
+</div>
+<img alt="Administrator profile" class="w-10 h-10 rounded-full object-cover ring-2 ring-orange-500/20" data-alt="professional headshot of a smiling middle-aged man in a sleek modern office setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVoARkheaoBYi_USfAzbJAMSzzgd0CzU1xNwVHYgUDqQXB9yRWHjTcx8dXs3vN9LvsHnT5vbl7ePKxxO0c7FmA9UGGt7kFWPD4iCCbATEfi-2_GfbvVLBG0UMv-18SB9BMVf8zx7RjVh5g_ZUHUx_EXC24cbQd2hnN4tNSbgnZlJuTPitWr-t_A01jssRRyz_2GwbrOCXIxpKoiF616u1ncEEhe9zUioB4FfeW81JZHXkRzkaxiW5ZVMFAM-h0YWf1ynGODO7bx-4"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-10 min-h-screen">
+<!-- Header Section -->
+<section class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="text-4xl font-black font-headline tracking-tight text-on-surface mb-2">Performance Dashboard</h2>
+<p class="text-on-surface-variant font-medium">Monitoring velocity, drift, and market capture for Kinetic Curator.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2.5 bg-surface-container-lowest border border-outline-variant/20 rounded-lg font-bold text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">calendar_today</span>
+                    Last 30 Days
+                </button>
+<button class="px-6 py-2.5 bg-primary text-on-primary rounded-lg font-bold shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">download</span>
+                    Export Report
+                </button>
+</div>
+</section>
+<!-- Summary Cards Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+<!-- Total Revenue -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:translate-y-[-4px] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-orange-100 rounded-lg text-orange-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<span class="text-xs font-bold text-green-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12.5%
+                    </span>
+</div>
+<p class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider mb-1">Total Revenue</p>
+<h3 class="text-2xl font-black font-headline">$142,850.00</h3>
+</div>
+<!-- Active Rentals -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:translate-y-[-4px] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-blue-100 rounded-lg text-blue-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">key</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant">42 Active</span>
+</div>
+<p class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider mb-1">Active Rentals</p>
+<h3 class="text-2xl font-black font-headline">158</h3>
+</div>
+<!-- Fleet Status -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:translate-y-[-4px] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-green-100 rounded-lg text-green-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant">94% Healthy</span>
+</div>
+<p class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider mb-1">Fleet Availability</p>
+<h3 class="text-2xl font-black font-headline">84 Units</h3>
+</div>
+<!-- New Messages -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:translate-y-[-4px] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-purple-100 rounded-lg text-purple-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mark_chat_unread</span>
+</div>
+<span class="w-2 h-2 bg-error rounded-full"></span>
+</div>
+<p class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider mb-1">New Messages</p>
+<h3 class="text-2xl font-black font-headline">24</h3>
+</div>
+</section>
+<!-- Main Content Area: Chart and Highlights -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+<!-- Revenue Trend Chart (Placeholder Layout) -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-10">
+<h4 class="text-xl font-bold font-headline">Revenue Momentum</h4>
+<div class="flex gap-2">
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/10 text-primary text-xs font-bold">
+<span class="w-2 h-2 bg-primary rounded-full"></span> Revenue
+                        </span>
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-bold">
+<span class="w-2 h-2 bg-outline-variant rounded-full"></span> Expenses
+                        </span>
+</div>
+</div>
+<!-- Visual Chart Representation -->
+<div class="relative h-[300px] w-full flex items-end justify-between gap-1">
+<div class="flex-1 bg-primary/20 rounded-t-lg relative group h-[40%] transition-all hover:bg-primary/40"><div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-inverse-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$12.4k</div></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg relative group h-[55%] transition-all hover:bg-primary/40"><div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-inverse-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$15.2k</div></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg relative group h-[75%] transition-all hover:bg-primary/40"><div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-inverse-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$18.9k</div></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg relative group h-[60%] transition-all hover:bg-primary/40"><div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-inverse-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$16.5k</div></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg relative group h-[85%] transition-all hover:bg-primary/40"><div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-inverse-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$21.2k</div></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg relative group h-[95%] transition-all hover:bg-primary/40"><div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-inverse-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$24.8k</div></div>
+<div class="flex-1 bg-primary/60 rounded-t-lg relative group h-[100%] transition-all hover:bg-primary/80"><div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-inverse-surface text-white text-[10px] py-1 px-2 rounded opacity-100 transition-opacity whitespace-nowrap font-bold">$28.2k</div></div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] font-bold text-on-surface-variant tracking-tighter">
+<span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span><span>JUL (CURRENT)</span>
+</div>
+</div>
+<!-- Featured Vehicle Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative h-48">
+<img alt="Premium sports car" class="w-full h-full object-cover" data-alt="luxury black sports car parked on a desert road during golden hour with long shadows and warm lens flare" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYty292lji4My-i0yfFxG6tqEaeJY8ThVzJ3UJnXidT3MI6ByiT9ZpPUbCIRS1PYSPkIpgCbF0N3WMvO-QnaKsgSfXB848PGFh1SRGic29kdp8vYZQFtsaXOf491MoH39SBaa6DzLSSCbGuSpzMCPwGrKT5ELE6x9OUfiZo4gsbRngB-UQTErxE1NBjHs3Beiy0eGpiWlZreUQra-m20d_eSl0y8v12YgSYuK82V4rJNs7jRwwPLQV7MMn2Ql5y9fxTdcrnBF4L4s"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-primary text-on-primary text-xs font-bold rounded-full">Top Performer</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<h5 class="text-lg font-bold font-headline mb-1">Porsche Taycan Turbo S</h5>
+<p class="text-sm text-on-surface-variant mb-4">Electric Performance • Jet Black</p>
+<div class="flex items-center justify-between mb-6">
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Revenue (MTD)</p>
+<p class="text-xl font-black text-primary">$8,450</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Bookings</p>
+<p class="text-xl font-black">12</p>
+</div>
+</div>
+<button class="w-full mt-auto py-3 bg-surface-container border border-outline-variant/30 rounded-lg font-bold text-on-surface hover:bg-surface-variant transition-colors">
+                        View Analytics
+                    </button>
+</div>
+</div>
+</div>
+<!-- Recent Bookings Table -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden mb-12">
+<div class="p-8 border-b border-surface-container flex flex-col md:flex-row md:items-center justify-between gap-4">
+<h4 class="text-xl font-bold font-headline">Recent Bookings</h4>
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<img alt="User 1" class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="close-up of a young woman's face with a friendly expression in a brightly lit studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGcr3AECwFoBp7ySJkJUedI6-A1pOxkidyDCYvnsvgbTHnEoJfOSJOSNK-0GHSB5541F9l2v7sJAGHbHOifMALq7k4KoUaYUPsAMrPoTUJvSGkPaidkR_UUTGF2GdHJENbpb_AUqnuZeuPDlVmPTvV9RMy89d0sZxBpbLKv9I1mwRNgnkyyXZa1slHlPGxORtmaMIUCDU58VDPDmgwQ42iw8CE9vpc_ePvfjSnoWpAhBrcQuG90Uy-kb__uWUQ_w5lspqK0xQE6fI"/>
+<img alt="User 2" class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="portrait of a bearded man with confident expression, soft outdoor lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXGuiqQcuCFekZJy7B8KQ2Iu8HVsq1ft_RcazlEOdKNq5jV1VLKgwE95ajLQNvc-0SITXl_I1VLrkXA-Xe1YYNQ_2xXwsq6EejaNPQyLPrauag08rh3iB7_s5xn2dfQLF0Pb4z072jExKK9iRq9yoXsVmzOATuZ8baZnQ1qxIf0DZ5PlSxIkjVexdUVz_topaztdL6o9ZesljUd7lPp0Rl43famRsT1bUglOEOmwFBiUmY9yjm3H4HUp7McIn7eR_zsnINnF3pIpQ"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center text-[10px] font-bold">+12</div>
+</div>
+<p class="text-xs text-on-surface-variant font-medium">New bookings in the last 24h</p>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-8 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-wider">Client</th>
+<th class="px-8 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-wider">Vehicle</th>
+<th class="px-8 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-wider">Duration</th>
+<th class="px-8 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-wider">Total Value</th>
+<th class="px-8 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-8 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-wider">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Booking 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-xs">SM</div>
+<div>
+<p class="text-sm font-bold">Sarah Miller</p>
+<p class="text-[10px] text-on-surface-variant">sarah.m@velocity.com</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm font-semibold">Tesla Model S Plaid</p>
+<p class="text-[10px] text-on-surface-variant">Midnight Silver</p>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm">3 Days</p>
+<p class="text-[10px] text-on-surface-variant">Jul 12 - Jul 15</p>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm font-black">$1,250.00</p>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full">Confirmed</span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-zinc-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Booking 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-600 font-bold text-xs">JH</div>
+<div>
+<p class="text-sm font-bold">Julian Hayes</p>
+<p class="text-[10px] text-on-surface-variant">j.hayes@corporate.com</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm font-semibold">BMW M5 Competition</p>
+<p class="text-[10px] text-on-surface-variant">Frozen Blue</p>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm">5 Days</p>
+<p class="text-[10px] text-on-surface-variant">Jul 14 - Jul 19</p>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm font-black">$2,100.00</p>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-orange-100 text-orange-700 text-[10px] font-bold rounded-full">Pending</span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-zinc-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Booking 3 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xs">AK</div>
+<div>
+<p class="text-sm font-bold">Aria Knight</p>
+<p class="text-[10px] text-on-surface-variant">aria@studio.com</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm font-semibold">Land Rover Defender 110</p>
+<p class="text-[10px] text-on-surface-variant">Pangea Green</p>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm">1 Day</p>
+<p class="text-[10px] text-on-surface-variant">Jul 10 - Jul 11</p>
+</td>
+<td class="px-8 py-5">
+<p class="text-sm font-black">$450.00</p>
+</td>
+<td class="px-8 py-5">
+<span class="px-3 py-1 bg-zinc-100 text-zinc-700 text-[10px] font-bold rounded-full">Completed</span>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-zinc-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-surface-container-low/30 text-center">
+<button class="text-sm font-bold text-primary hover:underline transition-all">View All Bookings</button>
+</div>
+</section>
+</main>
+</body></html>

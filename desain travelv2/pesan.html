@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-background": "#2d2f2f",
+                        "on-secondary-container": "#525251",
+                        "surface-container-low": "#f0f1f1",
+                        "surface-container": "#e7e8e8",
+                        "surface-variant": "#dbdddd",
+                        "tertiary-fixed-dim": "#efc52b",
+                        "on-secondary": "#f5f2f1",
+                        "on-surface-variant": "#5a5c5c",
+                        "secondary-fixed-dim": "#d6d4d3",
+                        "primary-dim": "#7b4000",
+                        "surface-container-highest": "#dbdddd",
+                        "primary-container": "#fd8b00",
+                        "inverse-surface": "#0c0f0f",
+                        "tertiary": "#6f5900",
+                        "error": "#b02500",
+                        "outline-variant": "#acadad",
+                        "inverse-on-surface": "#9c9d9d",
+                        "tertiary-fixed": "#ffd33a",
+                        "secondary-dim": "#504f4f",
+                        "inverse-primary": "#fd8b00",
+                        "secondary-fixed": "#e4e2e1",
+                        "on-primary-fixed-variant": "#512800",
+                        "surface-dim": "#d3d5d5",
+                        "secondary-container": "#e4e2e1",
+                        "on-primary-container": "#442100",
+                        "on-secondary-fixed": "#3f3f3f",
+                        "tertiary-container": "#ffd33a",
+                        "on-tertiary-fixed": "#453600",
+                        "on-primary": "#fff0e7",
+                        "error-dim": "#b92902",
+                        "background": "#f6f6f6",
+                        "error-container": "#f95630",
+                        "surface-container-high": "#e1e3e3",
+                        "on-tertiary": "#fff2d3",
+                        "on-error": "#ffefec",
+                        "on-primary-fixed": "#180800",
+                        "primary-fixed-dim": "#ea8000",
+                        "primary": "#8c4a00",
+                        "surface": "#f6f6f6",
+                        "on-tertiary-container": "#5c4900",
+                        "outline": "#767777",
+                        "surface-bright": "#f6f6f6",
+                        "tertiary-dim": "#614d00",
+                        "on-secondary-fixed-variant": "#5c5b5b",
+                        "on-surface": "#2d2f2f",
+                        "on-error-container": "#520c00",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#fd8b00",
+                        "on-tertiary-fixed-variant": "#675200",
+                        "surface-tint": "#8c4a00",
+                        "secondary": "#5c5b5b"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f6f6f6;
+            color: #2d2f2f;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden h-screen">
+<!-- SideNavBar (Shared Component) -->
+<nav class="fixed left-0 top-0 bottom-0 w-64 p-6 flex flex-col gap-8 z-50 bg-zinc-50 dark:bg-zinc-950 border-r border-zinc-200/10">
+<div class="flex flex-col gap-1">
+<span class="text-xl font-bold text-zinc-900 dark:text-zinc-50 brand-font">Kinetic Curator</span>
+<span class="text-xs text-zinc-500 font-medium tracking-widest uppercase">Rental Admin</span>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Manrope'] tracking-wide text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span class="font-['Manrope'] tracking-wide text-sm">Armada</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white rounded-lg shadow-lg shadow-orange-500/20 scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="font-['Manrope'] tracking-wide text-sm font-bold">Pesan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+<span class="font-['Manrope'] tracking-wide text-sm">Testimoni</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Manrope'] tracking-wide text-sm">Pengaturan</span>
+</a>
+</div>
+<div class="mt-auto">
+<button class="w-full flex items-center justify-center gap-2 bg-zinc-900 text-white py-3 rounded-lg text-sm font-bold hover:bg-orange-600 transition-colors mb-6">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                Add New Vehicle
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-['Manrope'] tracking-wide text-sm">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Shell -->
+<main class="fixed top-0 right-0 left-64 bottom-0 flex flex-col bg-surface overflow-hidden">
+<!-- TopNavBar (Shared Component) -->
+<header class="h-16 flex items-center justify-between px-8 z-40 bg-surface/60 dark:bg-zinc-900/60 backdrop-blur-xl shadow-sm dark:shadow-none border-b border-transparent">
+<div class="flex items-center gap-6">
+<h1 class="text-2xl font-black italic tracking-tighter text-orange-600 dark:text-orange-500">Velocity Drift</h1>
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-zinc-400 text-sm" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-orange-600/20 transition-all" placeholder="Cari pesan atau pelanggan..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-zinc-500 hover:text-orange-600 transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-orange-600 rounded-full"></span>
+</button>
+<button class="p-2 text-zinc-500 hover:text-orange-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden ml-2 border border-orange-600/20">
+<img alt="Administrator profile" class="w-full h-full object-cover" data-alt="Administrator profile picture in professional attire, high-end corporate style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhFQTLgQA6ndp1yL5v_oarSvJ7Iigqf3GDgpyXTTn9i0Xsi6tf5cYwfGBt_TfVHD9ETFcKNjj2kLXfNwSSlygmjDbocSQUByMAH6-mOArW99kRVQU9ORaOohxVaOSEJ6uFt1j7iA33Et3OnKUTM961VQWTPEJWpvRDwXVeNz0eo3B4ZIIC7ppmEH8AAr5vrYXS9knB_Vj1ZV5_RPHdMODF_x3-M8KnXh9pMZXZp3uh6hrZgrQ2X97vqu4eI-TzRArJ3jw4x9BCzMo"/>
+</div>
+</div>
+</header>
+<!-- Message Center Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Pane: Message List -->
+<aside class="w-80 flex flex-col bg-surface-container-low border-r border-outline-variant/10">
+<div class="p-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold font-headline">Pesan</h2>
+<button class="text-orange-600 hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="edit_square">edit_square</span>
+</button>
+</div>
+<div class="flex gap-2 overflow-x-auto hide-scrollbar pb-2">
+<span class="px-4 py-1.5 bg-primary text-on-primary rounded-full text-xs font-bold whitespace-nowrap">Semua</span>
+<span class="px-4 py-1.5 bg-surface-container-highest text-on-surface-variant rounded-full text-xs font-medium whitespace-nowrap cursor-pointer hover:bg-surface-container-high transition-colors">Belum Dibaca</span>
+<span class="px-4 py-1.5 bg-surface-container-highest text-on-surface-variant rounded-full text-xs font-medium whitespace-nowrap cursor-pointer hover:bg-surface-container-high transition-colors">Prioritas</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-2 space-y-1">
+<!-- Active Message Card -->
+<div class="p-4 bg-surface-container-lowest rounded-xl shadow-sm border-l-4 border-orange-600 cursor-pointer">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Customer" class="w-full h-full object-cover" data-alt="Smiling young professional woman with elegant hairstyle, soft daylight lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL9WaLF-w3aGWMbFwObyJHiofid-dDCK55paWEcxafg1wTg3fMcJn5ZPHS016nnJnT7jw3rS3KSR9fJuV3pX4cKGVIXWO9Ih8YB3P3VhmHGfIrH-Ri2dYHb-RYHBL3DCLManlATKlYW8g2hArCHMUPvUb9F44zwcP3djDt0P3T4bl_fdlCgKOGOpV1gkyUxkaf-EtNfp7LUp-5hykGF_d10JH3FqvKJ-DIrb2D-miT52r5nIjr5l9IztM3yrygfQm90Efu_2WNK1s"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-0.5">
+<h3 class="text-sm font-bold truncate">Adinda Permata</h3>
+<span class="text-[10px] text-zinc-400 font-medium">14:20</span>
+</div>
+<p class="text-xs text-zinc-600 truncate font-medium">Selamat siang, saya ingin menanyakan ketersediaan Porsche 911 untuk akhir pekan ini...</p>
+</div>
+</div>
+</div>
+<!-- Inactive Message Cards -->
+<div class="p-4 hover:bg-surface-container-high rounded-xl transition-colors cursor-pointer group">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 relative">
+<img alt="Customer" class="w-full h-full object-cover" data-alt="Portrait of a middle-aged businessman with glasses, studio lighting, clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBlkbUKkW44YY-qO3KtX5Csi84k93YiFX7qT2H_k4_hi_fi8FuPfy5zeumr8N12OI0N0Fk3NzggQFJw8g6XS6UAQy6n4ZHwLLyoxD47U01ICSOZHt1yv-2lILfJVconBzTybzjH1KpYt0iJIm-SMhEFKLn10KAdw6u1_ur_AJsSuRF7F7Bf_MVtfiPW52XoyjzZ2UDjeb-Cdd5KBXIcE6CgUSb1l6kT93RSGGcYPd5rSB8QKcbHinSD9hjkVtAPn_XHtezksHeCeE"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-0.5">
+<h3 class="text-sm font-bold truncate">Budi Santoso</h3>
+<span class="text-[10px] text-zinc-400 font-medium">Kemarin</span>
+</div>
+<p class="text-xs text-zinc-500 truncate">Terima kasih atas pelayanannya. Mobil sangat prima.</p>
+</div>
+</div>
+</div>
+<div class="p-4 hover:bg-surface-container-high rounded-xl transition-colors cursor-pointer group">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Customer" class="w-full h-full object-cover" data-alt="Portrait of a young woman with creative style, urban background with soft bokeh" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy61QV_MkXZX8ca1XrRKFMFDcrWDUtxDsV4A5n3RU6BXGVAQZ-bMeum7K2UOcn3ZRP4xNHDpjjbSd4gXmBRE6uZSby0HdbGd5q7Ym7E6IjF_L8nKm30v9pjeVPwv0_i8r5Mk6p0jeXEC8LPMymrGV8-JChlRj2sg4avDP82FtLQE3z09QeiDFDI7KJAcn-9s60gv8kWz7rgRcB5sgd-posNRDzamQ2JzQHYllmMY9S_wl-k2Tp9EbW1yaTLYnW5SNnrIslRgZ5OrA"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-0.5">
+<h3 class="text-sm font-bold truncate">Siska Amelia</h3>
+<span class="text-[10px] text-zinc-400 font-medium">Kemarin</span>
+</div>
+<p class="text-xs text-zinc-500 truncate font-bold text-orange-600">Mengirim lampiran KTP.pdf</p>
+</div>
+<div class="w-2 h-2 bg-orange-600 rounded-full self-center"></div>
+</div>
+</div>
+<div class="p-4 hover:bg-surface-container-high rounded-xl transition-colors cursor-pointer group">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Customer" class="w-full h-full object-cover" data-alt="Professional man in a casual shirt, outdoor natural lighting, warm tone" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhSge0YQoKStCU46b3AEMLbI1j4rSxFpk0EupFhdLJVyBg-JvzKE4lrsKa3OrvJTA40nCaogtttkzdWq-FSTgLBk2suKnQ3xYwO7_FNa0WMjulx-d_Drga4MUyA3RSq9dxMskFHLC9QYszjMa1RiAahMa1nSpZBd1n65-uM1R8qwjNmqXTXJlfKlStSDOdlRmr_0VKygakcgHLIGtS5I1S9s8Z4YeElv4ckKInHUhpN2tKWqzBe2_uOg5Zlwi0jnhMRUH6oZVVD4M"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-0.5">
+<h3 class="text-sm font-bold truncate">Reza Wijaya</h3>
+<span class="text-[10px] text-zinc-400 font-medium">Senin</span>
+</div>
+<p class="text-xs text-zinc-500 truncate">Apakah deposit bisa dikembalikan via transfer bank?</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Pane: Conversation View -->
+<section class="flex-1 flex flex-col bg-surface relative">
+<!-- Chat Header -->
+<div class="h-20 flex items-center justify-between px-8 bg-surface/80 backdrop-blur-md z-10">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-orange-600/10">
+<img alt="Adinda" class="w-full h-full object-cover" data-alt="Portrait of Adinda Permata, soft lighting, professional aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-LPun1l3oSW-bV00F7DVcHF1QlphCLlNVpf_1uu240p1GW0UCw0Qh1SyIsk3uYyzxVj0EwamxpeFQQlAoea1tszCeRTFlyJdOHJEEEv0ROYE-Yr4vNLT3nGXQe0wKY7_Y-fo5FdQ7BYs5TxzEM0z51vLWREWrLkcUPI0HWwd9hRpqIlZXPa59S8lcKEGoBmaELJ0OBXfzis_opCG_8cp-YIXknqfKm-0-CR1C5AkO7ucfCAQvfdiij3qlw2KN8FrdOGvn1B9MSIM"/>
+</div>
+<div>
+<h2 class="font-bold text-base leading-tight">Adinda Permata</h2>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 bg-green-500 rounded-full"></span>
+<span class="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">Online</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-zinc-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-zinc-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-zinc-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Chat Canvas -->
+<div class="flex-1 overflow-y-auto p-8 space-y-6 flex flex-col">
+<div class="flex justify-center">
+<span class="px-4 py-1 bg-surface-container-high rounded-full text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Hari Ini</span>
+</div>
+<!-- Customer Message -->
+<div class="flex gap-4 max-w-[80%]">
+<div class="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0 mt-1">
+<img alt="Customer" class="w-full h-full object-cover" data-alt="Avatar Adinda" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6nYjDAmaPY4KVsM5PC9TsbMt5ikKbAKlV4YykxpDGs9ESDREdV-sntDalz0LCzvD3uALEhZrnV4TzxLQhMeTK4OoKiTIZIILAxdNEkj1RxDVJHdgME0hyCpuLM6QSeUsxqjMjEuzfIVEkhXUgAq-NfiujkEBPuuOK3lMONj26tPNSkNKU6FKlzNgFHodvKs1Yf2299Le3xKCYKP73ACLbfRaE-S3G-nDM0u7YFfiHD3Ba_f1HyWpocRiKUEJF0GkD2Z_5QfCScUw"/>
+</div>
+<div class="space-y-1">
+<div class="bg-surface-container-lowest p-4 rounded-2xl rounded-tl-none shadow-sm text-sm text-zinc-800 leading-relaxed">
+                                Selamat siang admin Velocity Drift. Saya berencana untuk menyewa mobil sport untuk keperluan pemotretan pre-wedding akhir pekan ini (Sabtu-Minggu).
+                            </div>
+<div class="bg-surface-container-lowest p-4 rounded-2xl rounded-tl-none shadow-sm text-sm text-zinc-800 leading-relaxed">
+                                Apakah Porsche 911 Carrera S masih tersedia untuk tanggal tersebut?
+                            </div>
+<span class="text-[10px] text-zinc-400 font-medium block ml-1">14:15</span>
+</div>
+</div>
+<!-- Admin Message -->
+<div class="flex gap-4 max-w-[80%] self-end flex-row-reverse">
+<div class="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0 mt-1 bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm" data-icon="shield_person">shield_person</span>
+</div>
+<div class="space-y-1 items-end flex flex-col">
+<div class="bg-primary-container/20 text-on-primary-container p-4 rounded-2xl rounded-tr-none shadow-sm text-sm leading-relaxed border border-primary-container/10">
+                                Selamat siang Ibu Adinda! Tentu, Porsche 911 Carrera S kami saat ini masih tersedia untuk jadwal pemotretan Anda di hari Sabtu dan Minggu besok.
+                            </div>
+<div class="bg-primary-container/20 text-on-primary-container p-4 rounded-2xl rounded-tr-none shadow-sm text-sm leading-relaxed border border-primary-container/10">
+                                Kami juga memiliki paket khusus "Elegant Drift" untuk kebutuhan photoshoot yang sudah termasuk asuransi premium dan pengantaran ke lokasi. Apakah Ibu berminat dengan penawaran ini?
+                            </div>
+<span class="text-[10px] text-zinc-400 font-medium block mr-1">14:18 · Dibaca</span>
+</div>
+</div>
+<!-- Customer Message -->
+<div class="flex gap-4 max-w-[80%]">
+<div class="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0 mt-1">
+<img alt="Customer" class="w-full h-full object-cover" data-alt="Avatar Adinda" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUu2Cbbs8gOr6qEvi5soAGyCBUDFVO0CMgIZPOvvO1t0XdKVS0CPZcVfmrUD8ZgQdKBJ-mRrUahsQ21Nz61mdA8Q2IECyTGdJvH71D1SqrRGFiBS4mlAnIAWhgHiIya9Yl34oTACSCBnTuDlUCfiJSqnrFH1JJxDXWSrhO4NE_2eqvyvhhseEUCz2ujqxMmDl5T1x4NuSmyhibY_rU8hm8kDTRX88xBgGzFrm5sJxwnjUQ5EJGy26ls_LhkJzPTwdw06pZixN_syE"/>
+</div>
+<div class="space-y-1">
+<div class="bg-surface-container-lowest p-4 rounded-2xl rounded-tl-none shadow-sm text-sm text-zinc-800 leading-relaxed">
+                                Kedengarannya menarik. Boleh saya lihat rincian biayanya untuk paket tersebut?
+                            </div>
+<span class="text-[10px] text-zinc-400 font-medium block ml-1">14:20</span>
+</div>
+</div>
+</div>
+<!-- Message Input Area -->
+<div class="p-6 bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="flex items-center gap-4 bg-surface-container-low p-2 rounded-2xl">
+<div class="flex gap-1 pl-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container-high text-zinc-500">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container-high text-zinc-500">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</button>
+</div>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-sm py-3 px-2" placeholder="Tulis pesan profesional Anda di sini..." type="text"/>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-white shadow-lg shadow-orange-500/20 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Right Pane: Profile & Notes -->
+<aside class="w-80 flex flex-col bg-surface-container-lowest border-l border-outline-variant/10 overflow-y-auto hide-scrollbar">
+<div class="p-8 flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-2xl overflow-hidden mb-4 shadow-xl shadow-zinc-200">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Adinda Permata, close-up portrait, high-end editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgYUSJnsGR4H2LZY-X-SGf6tERGNxHUyql2cSgv_7fST3NTtfc_7oLNcoepZXSHaghM99mdVAz9ruTSu20viaGBpWfZCnwfdGRNTbsQLZQqhI2_-3Joac_pR44rj6k2rO62a_WChdw263JCXTVa2w1c-XoLKtnGVNKMwmAd9oJSUVp5NsP9G9yqnFhI2faOcx5rrSmPmeNOVS_TQxgZ8UjPY2FTy3t9TqRCE7Duyf1DhANsujr408ENS7k7QljfZOH39JBxxZdhQ4"/>
+</div>
+<h3 class="font-bold text-lg font-headline">Adinda Permata</h3>
+<p class="text-xs text-zinc-500 font-medium mb-6">Corporate Client • Jakarta Selatan</p>
+<div class="grid grid-cols-2 gap-3 w-full">
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-surface-container-low rounded-xl hover:bg-primary-container/10 group transition-colors">
+<span class="material-symbols-outlined text-zinc-400 group-hover:text-orange-600" data-icon="account_circle">account_circle</span>
+<span class="text-[10px] font-bold text-zinc-600 uppercase">Profil</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-surface-container-low rounded-xl hover:bg-primary-container/10 group transition-colors">
+<span class="material-symbols-outlined text-zinc-400 group-hover:text-orange-600" data-icon="receipt_long">receipt_long</span>
+<span class="text-[10px] font-bold text-zinc-600 uppercase">Billing</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-surface-container-low rounded-xl hover:bg-primary-container/10 group transition-colors">
+<span class="material-symbols-outlined text-zinc-400 group-hover:text-orange-600" data-icon="event_available">event_available</span>
+<span class="text-[10px] font-bold text-zinc-600 uppercase">Jadwal</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-surface-container-low rounded-xl hover:bg-primary-container/10 group transition-colors">
+<span class="material-symbols-outlined text-zinc-400 group-hover:text-orange-600" data-icon="history">history</span>
+<span class="text-[10px] font-bold text-zinc-600 uppercase">Histori</span>
+</button>
+</div>
+</div>
+<div class="px-8 pb-8 space-y-8">
+<!-- Info Section -->
+<div class="space-y-4">
+<h4 class="text-[10px] font-extrabold text-zinc-400 uppercase tracking-widest border-b border-outline-variant/10 pb-2">Informasi Kontak</h4>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-zinc-400 text-lg" data-icon="mail">mail</span>
+<span class="text-xs text-zinc-600 font-medium">adinda.p@gmail.com</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-zinc-400 text-lg" data-icon="phone_iphone">phone_iphone</span>
+<span class="text-xs text-zinc-600 font-medium">+62 812 3456 7890</span>
+</div>
+</div>
+</div>
+<!-- Notes Section -->
+<div class="space-y-4">
+<div class="flex justify-between items-center border-b border-outline-variant/10 pb-2">
+<h4 class="text-[10px] font-extrabold text-zinc-400 uppercase tracking-widest">Catatan Admin</h4>
+<button class="text-orange-600 text-[10px] font-bold">TAMBAH</button>
+</div>
+<div class="space-y-3">
+<div class="bg-surface-container-low p-3 rounded-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-orange-600"></div>
+<p class="text-[11px] text-zinc-600 leading-relaxed italic">"Klien VVIP. Lebih suka komunikasi via teks daripada telepon. Sangat teliti dengan kebersihan interior mobil."</p>
+<span class="text-[9px] text-zinc-400 font-bold block mt-2 text-right">Oleh: Admin Kevin</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-[11px] text-zinc-600 leading-relaxed">Pernah menyewa Mercedes AMG G63 pada Des 2023. Tanpa komplain.</p>
+</div>
+</div>
+</div>
+<!-- Tags -->
+<div class="space-y-4">
+<h4 class="text-[10px] font-extrabold text-zinc-400 uppercase tracking-widest border-b border-outline-variant/10 pb-2">Label Pelanggan</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-[10px] font-bold">VERIFIED</span>
+<span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-[10px] font-bold">PRIORITY</span>
+<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-[10px] font-bold">PHOTOSHOOT</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</body></html>

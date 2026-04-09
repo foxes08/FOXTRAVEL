@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Velocity Drift - Testimonials Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#2d2f2f",
+              "on-secondary-container": "#525251",
+              "surface-container-low": "#f0f1f1",
+              "surface-container": "#e7e8e8",
+              "surface-variant": "#dbdddd",
+              "tertiary-fixed-dim": "#efc52b",
+              "on-secondary": "#f5f2f1",
+              "on-surface-variant": "#5a5c5c",
+              "secondary-fixed-dim": "#d6d4d3",
+              "primary-dim": "#7b4000",
+              "surface-container-highest": "#dbdddd",
+              "primary-container": "#fd8b00",
+              "inverse-surface": "#0c0f0f",
+              "tertiary": "#6f5900",
+              "error": "#b02500",
+              "outline-variant": "#acadad",
+              "inverse-on-surface": "#9c9d9d",
+              "tertiary-fixed": "#ffd33a",
+              "secondary-dim": "#504f4f",
+              "inverse-primary": "#fd8b00",
+              "secondary-fixed": "#e4e2e1",
+              "on-primary-fixed-variant": "#512800",
+              "surface-dim": "#d3d5d5",
+              "secondary-container": "#e4e2e1",
+              "on-primary-container": "#442100",
+              "on-secondary-fixed": "#3f3f3f",
+              "tertiary-container": "#ffd33a",
+              "on-tertiary-fixed": "#453600",
+              "on-primary": "#fff0e7",
+              "error-dim": "#b92902",
+              "background": "#f6f6f6",
+              "error-container": "#f95630",
+              "surface-container-high": "#e1e3e3",
+              "on-tertiary": "#fff2d3",
+              "on-error": "#ffefec",
+              "on-primary-fixed": "#180800",
+              "primary-fixed-dim": "#ea8000",
+              "primary": "#8c4a00",
+              "surface": "#f6f6f6",
+              "on-tertiary-container": "#5c4900",
+              "outline": "#767777",
+              "surface-bright": "#f6f6f6",
+              "tertiary-dim": "#614d00",
+              "on-secondary-fixed-variant": "#5c5b5b",
+              "on-surface": "#2d2f2f",
+              "on-error-container": "#520c00",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#fd8b00",
+              "on-tertiary-fixed-variant": "#675200",
+              "surface-tint": "#8c4a00",
+              "secondary": "#5c5b5b"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f6f6f6;
+        }
+        .editorial-shadow {
+            shadow-color: rgba(45, 47, 47, 0.06);
+            box-shadow: 0 32px 64px -12px rgba(45, 47, 47, 0.06);
+        }
+    </style>
+</head>
+<body class="text-on-background">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 bottom-0 w-64 p-6 flex flex-col gap-8 z-50 bg-zinc-50 dark:bg-zinc-950 border-r border-zinc-200/10 font-['Manrope'] tracking-wide text-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-orange-600 rounded-xl flex items-center justify-center text-white font-black italic text-xl">V</div>
+<div>
+<h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-50 leading-tight">Kinetic Curator</h2>
+<p class="text-xs text-zinc-500">Rental Admin</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span>Armada</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span>Pesan</span>
+</a>
+<!-- Active State: Testimoni -->
+<a class="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white rounded-lg shadow-lg shadow-orange-500/20 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">Testimoni</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-zinc-200/10">
+<button class="flex items-center gap-3 px-4 py-3 text-zinc-500 dark:text-zinc-400 hover:text-orange-600 transition-colors w-full">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen relative">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 flex items-center justify-between px-8 z-40 bg-surface/60 backdrop-blur-xl shadow-sm font-['Plus_Jakarta_Sans'] font-semibold">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-bold text-on-background">Testimonials Management</h1>
+<div class="h-4 w-px bg-outline-variant/30"></div>
+<div class="flex gap-4 text-sm">
+<span class="text-primary font-bold border-b-2 border-orange-600">Overview</span>
+<span class="text-zinc-500 hover:text-orange-500 transition-colors cursor-pointer">Pending Approval</span>
+<span class="text-zinc-500 hover:text-orange-500 transition-colors cursor-pointer">Featured</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-zinc-500 cursor-pointer" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-zinc-500 cursor-pointer" data-icon="help">help</span>
+<img alt="Administrator profile" class="w-8 h-8 rounded-full border border-outline-variant/20" data-alt="professional headshot of a mature businessman in a sharp navy suit with subtle studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5y84Y_UPD0XWlB8nEBZVedUT_jlNckY8G2n6HNlmcTCHNU-KodKDCXdJFiPgpbzrouVauKMqDt6lj1--ngZfhySXPjkbdNIOiCf7tkfo2Nr93ibfGTfkSeLWG3qvOIO6j0qOB6_Zn2sqImwbR17t9racoa5bYy3aeXwez7exqgT8CR9v3Ic-FceBggUnaT5I6ZHQspHNoFHMkhQ2zsOo36kTR6BB2lYKiMsFxT-4zseiE9XuxG0J4qIc6J-35ev5LpVARpYy0ZiI"/>
+</div>
+</header>
+<!-- Content Area -->
+<div class="pt-24 pb-12 px-10 max-w-7xl mx-auto">
+<!-- Statistics Bento Grid -->
+<div class="grid grid-cols-4 gap-6 mb-12">
+<div class="col-span-1 bg-surface-container-lowest p-6 rounded-xl editorial-shadow border border-outline-variant/10">
+<p class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Total Reviews</p>
+<h3 class="text-3xl font-headline font-extrabold text-on-surface">1,284</h3>
+<div class="mt-4 flex items-center text-xs text-green-600 font-bold">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="trending_up">trending_up</span>
+                        +12% from last month
+                    </div>
+</div>
+<div class="col-span-1 bg-surface-container-lowest p-6 rounded-xl editorial-shadow border border-outline-variant/10">
+<p class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Average Rating</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-headline font-extrabold text-on-surface">4.9</h3>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="mt-4 text-xs text-on-surface-variant">Based on verified rentals only</p>
+</div>
+<div class="col-span-2 bg-primary p-6 rounded-xl shadow-lg shadow-orange-500/20 text-on-primary flex justify-between items-center relative overflow-hidden">
+<div class="z-10">
+<p class="text-on-primary/80 text-xs font-bold uppercase tracking-widest mb-1">Featured on Home</p>
+<h3 class="text-2xl font-headline font-extrabold">8 / 10 Slots Used</h3>
+<button class="mt-4 bg-on-primary text-primary px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity">Manage Homepage</button>
+</div>
+<span class="material-symbols-outlined text-9xl opacity-10 absolute -right-4 -bottom-4 rotate-12" data-icon="auto_awesome">auto_awesome</span>
+</div>
+</div>
+<!-- Header and Filter Actions -->
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<h2 class="text-2xl font-headline font-extrabold text-on-surface tracking-tight">Recent Feedback</h2>
+<div class="flex items-center bg-surface-container-low rounded-full px-4 py-2 gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span>
+<span>Filter: All Vehicles</span>
+<span class="material-symbols-outlined text-lg cursor-pointer" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 text-on-surface-variant hover:text-primary transition-colors text-sm font-bold">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                        Export CSV
+                    </button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg text-sm font-bold shadow-md shadow-orange-500/10 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+                        Manual Entry
+                    </button>
+</div>
+</div>
+<!-- Testimonials Grid (Asymmetric Editorial Style) -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Card 1 (Large Editorial) -->
+<div class="col-span-8 bg-surface-container-lowest rounded-xl editorial-shadow overflow-hidden group flex border border-outline-variant/10">
+<div class="w-1/3 relative overflow-hidden">
+<img alt="Customer Profile" class="h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="dynamic close-up portrait of a cheerful young woman with natural lighting and soft blurred urban background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1wDLwoIMFRDCQOo16F_nL5YpnNd5TBVi2OyPg15y2_xx99D0F68xGAlskfOjeGY4nzRX8gnk5dtuKEE_S2J3LUpLZ18EPIEHFTJiAsvmfApGQ7_VUaUYxQfi2U9AFasdiXbIkeA4M5XswpuKov6vi3NrSH3w1IhYt7dPss6MwBd5EiuAtIsg2f1O5HokDvscirHc_O1_vIZCA7Xbk71fM67dEPVuvu6eNeG3d-C9a2vT2bcB_0lRfnxOXAEXhOk74YFliuUBdMqg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-6">
+<span class="text-primary-container text-xs font-bold uppercase tracking-widest mb-1">Rented</span>
+<span class="text-white font-headline font-bold">Porsche 911 GT3</span>
+</div>
+</div>
+<div class="w-2/3 p-8 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<h4 class="text-xl font-headline font-extrabold text-on-surface">Alex Rivera</h4>
+<div class="flex gap-1 mt-1">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-bold border border-green-100">
+<span class="material-symbols-outlined text-xs" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                    Verified
+                                </div>
+</div>
+<blockquote class="text-on-surface-variant text-lg leading-relaxed font-medium italic">
+                                "The engine roar on the GT3 was something out of a dream. Velocity Drift made the pickup so seamless, I was on the mountain roads within 20 minutes of landing."
+                            </blockquote>
+</div>
+<div class="mt-8 pt-6 border-t border-surface-container flex items-center justify-between">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-10 h-6 bg-surface-container rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-4 h-4 bg-primary rounded-full"></div>
+</div>
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Featured</span>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-zinc-400 hover:text-orange-500 cursor-pointer transition-colors" data-icon="visibility_off">visibility_off</span>
+<span class="material-symbols-outlined text-zinc-400 hover:text-orange-500 cursor-pointer transition-colors" data-icon="edit">edit</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-error border border-error/20 hover:bg-error/5 transition-colors">Discard</button>
+<button class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-surface-container text-on-surface-variant">Archive</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 (Standard Grid Item) -->
+<div class="col-span-4 bg-surface-container-lowest p-8 rounded-xl editorial-shadow border border-outline-variant/10 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<img alt="Profile" class="w-12 h-12 rounded-full object-cover" data-alt="headshot of a stylish middle-aged man with a confident smile, soft natural side lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJyse9fFsMsnI8g1-gcBemGuZE5sa0HbU-krNmx503_hQgQsxEASWpl4gIe31rl5Y3X1nCfB8faKI62PZ4DWhrcoKOG65l8pFuQLM-HOPeFTJ7Cfq52nyMZTkBWDOGBiCE8YDGvBWYQX7YrOk-xWQfaQ6FbwKyg2Zb5mNAZ9F0pGfb4kTNW3yUiAwd7bydEwUisSChYmK1NmnMx-DbQlUqRMVIi5hJukCPPWUS2A2u08wT2Q1Mb8MbEaJF5IgixBBJarETgGJlXAc"/>
+<div>
+<h4 class="font-bold text-on-surface">Mark J.</h4>
+<p class="text-xs text-on-surface-variant">Audi R8 Spyder</p>
+</div>
+</div>
+<div class="flex gap-0.5">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                            "Exquisite service and the car was immaculate. The V10 scream is addictive. Will definitely be renting again for my anniversary."
+                        </p>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-surface-container">
+<div class="flex items-center gap-2">
+<div class="w-10 h-6 bg-surface-container-high rounded-full relative cursor-pointer">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Featured</span>
+</div>
+<button class="text-primary text-xs font-extrabold uppercase tracking-widest">Approve</button>
+</div>
+</div>
+<!-- Card 3 (Standard Grid Item) -->
+<div class="col-span-4 bg-surface-container-lowest p-8 rounded-xl editorial-shadow border border-outline-variant/10 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<img alt="Profile" class="w-12 h-12 rounded-full object-cover" data-alt="professional portrait of a woman in business attire with soft warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9cXwpOtSx8aaUeyK6HSLNZHm6rP5UgxP7wz0iKc2sP9yTJZ4cwZgKLzw3bsRY-w5DV6ad3OlzNN34Wq13t5gKoeKMbzJM8wb-prmacWB2vhI3BPxFpJVm-iLjMAmt3IrK0cdlL2jDLbJc-IMUOF3eYlH4Jt4igL6ot6v_SxQ9ChjzSmOZ9Gu9qOUy1mIA9pKorm91TEr7Jy0QmYF3E1dw91WxYBucyODH4MexKGD2-wCBlADPGyOkQHHnDQbfjgk3E46SUUfI22A"/>
+<div>
+<h4 class="font-bold text-on-surface">Sarah K.</h4>
+<p class="text-xs text-on-surface-variant">Range Rover HSE</p>
+</div>
+</div>
+<div class="flex gap-0.5 text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                            "Perfect for our family weekend trip to the coast. The trunk space was ample and the safety features gave me peace of mind."
+                        </p>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-surface-container">
+<div class="flex items-center gap-2">
+<div class="w-10 h-6 bg-surface-container-high rounded-full relative cursor-pointer">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Featured</span>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-zinc-400 hover:text-orange-500 cursor-pointer text-sm" data-icon="edit">edit</span>
+<span class="material-symbols-outlined text-zinc-400 hover:text-error cursor-pointer text-sm" data-icon="delete">delete</span>
+</div>
+</div>
+</div>
+<!-- Card 4 (Large Editorial - Inverted Layout) -->
+<div class="col-span-8 bg-surface-container-lowest rounded-xl editorial-shadow overflow-hidden group flex border border-outline-variant/10">
+<div class="w-2/3 p-8 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<h4 class="text-xl font-headline font-extrabold text-on-surface">David Chen</h4>
+<div class="flex gap-1 mt-1">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-high text-on-surface-variant rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="history">history</span>
+                                    Previous Renter
+                                </div>
+</div>
+<blockquote class="text-on-surface-variant text-lg leading-relaxed font-medium italic">
+                                "Renting the BMW M4 for my track day was the best decision. The car was tuned perfectly and the staff at Velocity really know their high-performance machines."
+                            </blockquote>
+</div>
+<div class="mt-8 pt-6 border-t border-surface-container flex items-center justify-between">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-10 h-6 bg-surface-container rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-4 h-4 bg-primary rounded-full"></div>
+</div>
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Featured</span>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-zinc-400 hover:text-orange-500 cursor-pointer transition-colors" data-icon="visibility">visibility</span>
+<span class="material-symbols-outlined text-zinc-400 hover:text-orange-500 cursor-pointer transition-colors" data-icon="edit">edit</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="px-6 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-primary text-on-primary">Published</button>
+</div>
+</div>
+</div>
+<div class="w-1/3 relative overflow-hidden">
+<img alt="Customer Profile" class="h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="striking black and white portrait of a man with strong features and focused expression, cinematic studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQMoXg3xo3zbOyAACNIhgHSMXyOD0ZsN6hjfBDnWYAIw-h8c6TckfhplKqOZR8Sp4SQUZV_K9o2xcB2mLu8vCz2ZsopY-hNeWwoYRi5ScnLKGcEEFaaLpaQeGq6ddqRbmNBl8Dd8ARrkq97c0p6wrW2Ql4ZWACzsJtVbPWAFWpGQVz0EeQrWg68ddnigu9LOKhafsWJM0wRaVqJVzER1mDCRbCLv95m8QZPhsRpS9WPURu3Kn2nSfwPkdAa8XWRtOjVkSM-NbzL38"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-6 text-right">
+<span class="text-primary-container text-xs font-bold uppercase tracking-widest mb-1">Rented</span>
+<span class="text-white font-headline font-bold">BMW M4 Competition</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More Section -->
+<div class="mt-12 flex justify-center">
+<button class="group flex flex-col items-center gap-2">
+<span class="text-on-surface-variant font-bold text-xs uppercase tracking-[0.2em] group-hover:text-primary transition-colors">Show More Results</span>
+<span class="material-symbols-outlined text-zinc-300 group-hover:text-primary transition-colors" data-icon="keyboard_double_arrow_down">keyboard_double_arrow_down</span>
+</button>
+</div>
+</div>
+<!-- Pagination / Footer Info -->
+<footer class="px-10 pb-12 flex items-center justify-between text-xs text-on-secondary-container font-medium">
+<div>Showing 4 of 1,284 testimonials</div>
+<div class="flex items-center gap-4">
+<span class="cursor-pointer hover:text-primary">Terms of Service</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="cursor-pointer hover:text-primary">Moderation Guidelines</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span>v2.4.0-kinetic</span>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB (Only on management screen to add new) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full editorial-shadow flex items-center justify-center group hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-3xl" data-icon="add_comment">add_comment</span>
+<div class="absolute right-full mr-4 bg-on-surface text-white text-[10px] font-bold uppercase tracking-widest py-2 px-4 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
+            New Feedback
+        </div>
+</button>
+</body></html>

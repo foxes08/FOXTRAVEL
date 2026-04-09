@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed": "#3f3f3f",
+              "secondary": "#5c5b5b",
+              "surface-dim": "#d3d5d5",
+              "surface-container-high": "#e1e3e3",
+              "secondary-dim": "#504f4f",
+              "on-tertiary-container": "#5c4900",
+              "primary-fixed-dim": "#ea8000",
+              "tertiary": "#6f5900",
+              "tertiary-container": "#ffd33a",
+              "secondary-container": "#e4e2e1",
+              "surface-tint": "#8c4a00",
+              "surface-container-low": "#f0f1f1",
+              "on-secondary-container": "#525251",
+              "inverse-on-surface": "#9c9d9d",
+              "primary": "#8c4a00",
+              "on-tertiary-fixed-variant": "#675200",
+              "inverse-surface": "#0c0f0f",
+              "on-secondary": "#f5f2f1",
+              "outline-variant": "#acadad",
+              "on-primary-container": "#442100",
+              "surface-container-highest": "#dbdddd",
+              "secondary-fixed-dim": "#d6d4d3",
+              "primary-container": "#fd8b00",
+              "surface-container": "#e7e8e8",
+              "primary-fixed": "#fd8b00",
+              "outline": "#767777",
+              "surface-container-lowest": "#ffffff",
+              "inverse-primary": "#fd8b00",
+              "background": "#f6f6f6",
+              "tertiary-fixed": "#ffd33a",
+              "on-primary-fixed-variant": "#512800",
+              "secondary-fixed": "#e4e2e1",
+              "on-error": "#ffefec",
+              "on-error-container": "#520c00",
+              "tertiary-fixed-dim": "#efc52b",
+              "primary-dim": "#7b4000",
+              "error": "#b02500",
+              "on-tertiary-fixed": "#453600",
+              "surface": "#f6f6f6",
+              "on-surface": "#2d2f2f",
+              "tertiary-dim": "#614d00",
+              "on-primary-fixed": "#180800",
+              "error-dim": "#b92902",
+              "on-background": "#2d2f2f",
+              "on-secondary-fixed-variant": "#5c5b5b",
+              "on-surface-variant": "#5a5c5c",
+              "surface-variant": "#dbdddd",
+              "on-tertiary": "#fff2d3"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .tonal-shift { background-color: #f0f1f1; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-surface/60 dark:bg-zinc-950/60 backdrop-blur-xl shadow-sm shadow-zinc-900/5">
+<div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-4">
+<span class="text-2xl font-black italic tracking-tighter text-zinc-900 dark:text-zinc-50 font-headline">KINETIC</span>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-headline font-bold tracking-tight text-zinc-600 dark:text-zinc-400 hover:text-orange-600 transition-colors" href="#">Beranda</a>
+<a class="font-headline font-bold tracking-tight text-zinc-600 dark:text-zinc-400 hover:text-orange-600 transition-colors" href="#">Kendaraan</a>
+<a class="font-headline font-bold tracking-tight text-orange-600 dark:text-orange-500 border-b-2 border-orange-600 pb-1" href="#">Tentang</a>
+<a class="font-headline font-bold tracking-tight text-zinc-600 dark:text-zinc-400 hover:text-orange-600 transition-colors" href="#">Kontak</a>
+</div>
+<button class="bg-primary-container text-on-primary-fixed font-bold py-2 px-6 rounded-lg hover:opacity-80 transition-all duration-300 scale-95 active:scale-90">
+                Sewa Sekarang
+            </button>
+</div>
+</nav>
+<main class="pt-24">
+<!-- Hero Section: Editorial Intro -->
+<section class="max-w-7xl mx-auto px-8 py-20 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7">
+<span class="inline-block px-4 py-1 rounded-full bg-primary-container/10 text-primary font-bold text-xs tracking-widest uppercase mb-6">Manifesto Kami</span>
+<h1 class="text-6xl lg:text-8xl font-headline font-extrabold text-on-surface leading-[1.1] tracking-tighter mb-8">
+                    Kurasi <span class="text-primary italic">Kecepatan</span> &amp; Elegansi.
+                </h1>
+<p class="text-xl text-on-surface-variant leading-relaxed max-w-2xl font-medium">
+                    Di KINETIC, kami tidak sekadar menyewakan kendaraan. Kami mengurasi setiap perjalanan dengan standar presisi tinggi, memastikan setiap momen di balik kemudi adalah pengalaman editorial yang tak terlupakan.
+                </p>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="close-up of a high-end luxury sports car headlight with dramatic orange sunset reflection on metallic silver body" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPS31ypnaPTHXjEgrAP3dpOIi8z2zWCKuwGS9XJi_64tc8-lcm4LIkULBYChDRjp2b2qsq-z9yGZybFsHTiqEmd3TeEYlgLlgAGTZCf8S6oZf5QUngoTL_YJklqtZrJDyNTh_YxOehpQyosjOJsI61pEiGq5nDcqs6x8yCnOWbICE92er-rfIvz_0QVcFIxqW_Q9im0tATqrZt_CyMHEpLdUKQM7yGIan96X_B4xeEQtMeCkdRSp8qOQ-7t1fUWKlSyfQvSemAaqQ"/>
+</div>
+<div class="absolute -bottom-10 -left-10 hidden lg:block bg-surface-container-lowest p-8 rounded-xl shadow-xl max-w-[280px]">
+<div class="text-primary font-black text-4xl font-headline mb-2">10+</div>
+<div class="text-sm text-on-surface-variant font-bold uppercase tracking-wider leading-tight">Tahun Mengurasi Kendaraan Premium</div>
+</div>
+</div>
+</section>
+<!-- Mission & Values: Bento Grid -->
+<section class="bg-surface-container-low py-32">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex flex-col lg:flex-row justify-between items-end mb-20 gap-8">
+<div class="max-w-2xl">
+<h2 class="text-4xl lg:text-5xl font-headline font-extrabold tracking-tight text-on-surface mb-6">Prinsip Yang Menggerakkan Kami</h2>
+<p class="text-lg text-on-surface-variant">Kami membangun kepercayaan melalui transparansi mutlak dan dedikasi pada kualitas teknis setiap unit dalam armada kami.</p>
+</div>
+<div class="material-symbols-outlined text-primary text-6xl opacity-20">motion_photos_on</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Value 1 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl hover:translate-y-[-8px] transition-transform duration-300">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="verified_user">verified_user</span>
+<h3 class="text-xl font-headline font-extrabold mb-4">Integritas Armada</h3>
+<p class="text-on-surface-variant leading-relaxed">Setiap kendaraan melewati 150 titik inspeksi ketat sebelum sampai ke tangan Anda. Keamanan adalah fondasi kemewahan kami.</p>
+</div>
+<!-- Value 2 -->
+<div class="bg-surface-container-highest p-10 rounded-xl hover:translate-y-[-8px] transition-transform duration-300">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="speed">speed</span>
+<h3 class="text-xl font-headline font-extrabold mb-4">Layanan Tanpa Hambatan</h3>
+<p class="text-on-secondary-fixed-variant leading-relaxed">Dari pemesanan digital hingga pengantaran unit, proses kami dirancang untuk menghargai waktu Anda yang sangat berharga.</p>
+</div>
+<!-- Value 3 -->
+<div class="bg-primary text-on-primary p-10 rounded-xl hover:translate-y-[-8px] transition-transform duration-300">
+<span class="material-symbols-outlined text-on-primary text-4xl mb-6" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="text-xl font-headline font-extrabold mb-4">Kurasi Eksklusif</h3>
+<p class="text-on-primary/80 leading-relaxed">Kami hanya memilih kendaraan dengan spesifikasi tertinggi dan kondisi prima, memastikan standar "Kinetic" tetap terjaga.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Team & Culture: Asymmetric Layout -->
+<section class="py-32 overflow-hidden">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="order-2 lg:order-1 relative">
+<!-- Asymmetric Image Stack -->
+<div class="relative z-10 w-4/5 aspect-square rounded-xl overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="modern glass architectural office interior with minimalist furniture and warm ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKam6R_AAcDFUbjqe6kKQXA_CB5jeduk_h2QI6qBe7XSXX3FeeZOBcKD2Egh8EuuiMRzOuGVfBgILoARxD5m4peqYNmYd-7R3WoLkpFhL8o5YH5NvTFj2RtQeyYrPlJmaDBEtkWn73dy2Akr4VACXMATpa5IzVkI8tqD6EKRwLJEFWnec_wLaoD4WBUmDLpCr9ajHFNWxVnuJsOLtJgW-Z5-2VASadaizsp1vtefpwqB5xF5E5RSKVG3givN_Hbm5ZZGdtbRklX6s"/>
+</div>
+<div class="absolute -right-4 -bottom-16 z-20 w-3/5 aspect-[3/4] rounded-xl overflow-hidden shadow-2xl border-[12px] border-surface">
+<img class="w-full h-full object-cover" data-alt="a diverse professional team collaborating around a large wooden table in a sunlit modern workspace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-5rNXz5TCCk8fqdypKUa2ahTfAViebFkcrOnuyB2lDXg2HWWEQtn9x7eUT2N9G7Zh28ysTm4QiOxZQEgcw9fR4Erj0AOfshZ5xC5MOhpIERI7Oaj-86vUf1H3PWOARzLeS-2SbgDyTekkxhP-1ejrlJdhEGVEQB04o0ijBNWZA8FSZ_PT_LJme59UwOCcHrjteLiwq54hBDnlRaI82Iu99KjjDJ2Zsp65GxQC64rFDsk9Aczl3x-JYfhl0w_ZalPT-mYlQYEJkLY"/>
+</div>
+</div>
+<div class="order-1 lg:order-2">
+<h2 class="text-4xl lg:text-5xl font-headline font-extrabold tracking-tight text-on-surface mb-8">Dibalik Layar <br/><span class="text-primary">Kurator Kami</span></h2>
+<p class="text-lg text-on-surface-variant mb-6 leading-relaxed">
+                            Tim kami terdiri dari para antusias otomotif dan ahli logistik yang memiliki satu visi: mendefinisikan ulang standar mobilitas premium di Indonesia.
+                        </p>
+<p class="text-lg text-on-surface-variant mb-10 leading-relaxed">
+                            Kami bekerja dari studio desain yang modern untuk memastikan setiap aspek operasional KINETIC berjalan dengan presisi layaknya mesin kendaraan yang kami sewakan.
+                        </p>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Markas Pusat</h4>
+<p class="text-sm text-on-surface-variant">SCBD, Jakarta Selatan</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Budaya Kerja</h4>
+<p class="text-sm text-on-surface-variant">Inovasi, Presisi, Integritas</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust / CTA -->
+<section class="max-w-7xl mx-auto px-8 mb-32">
+<div class="bg-on-surface rounded-3xl p-12 lg:p-20 relative overflow-hidden flex flex-col items-center text-center">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full blur-[100px] -mr-32 -mt-32"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-primary/10 rounded-full blur-[100px] -ml-32 -mb-32"></div>
+<h2 class="text-4xl lg:text-6xl font-headline font-extrabold text-surface mb-8 relative z-10 max-w-3xl">
+                    Siap Merasakan Pengalaman <span class="text-primary-container">Berkendara</span> Terbaik?
+                </h2>
+<p class="text-surface-variant text-lg mb-12 relative z-10 max-w-xl">
+                    Bergabunglah dengan ribuan pelanggan yang telah mempercayakan perjalanan mereka kepada kurasi kami.
+                </p>
+<div class="flex flex-col sm:flex-row gap-6 relative z-10">
+<button class="bg-primary-container text-on-primary-fixed font-bold py-4 px-10 rounded-lg hover:opacity-90 transition-all text-lg shadow-lg shadow-primary/20">
+                        Lihat Armada
+                    </button>
+<button class="border border-outline-variant/30 text-surface font-bold py-4 px-10 rounded-lg hover:bg-surface/10 transition-all text-lg">
+                        Hubungi Kami
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-20 bg-zinc-100 dark:bg-zinc-900">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-16">
+<div class="md:col-span-1">
+<span class="text-xl font-black text-zinc-900 dark:text-zinc-50 mb-4 block font-headline">KINETIC</span>
+<p class="text-zinc-500 dark:text-zinc-400 font-label text-sm leading-relaxed">
+                    Kurator kendaraan premium dengan standar editorial untuk pengalaman berkendara yang tak tertandingi.
+                </p>
+</div>
+<div>
+<h4 class="font-headline text-sm font-black text-zinc-900 dark:text-zinc-50 mb-6 uppercase tracking-widest">Navigasi</h4>
+<ul class="space-y-4">
+<li><a class="font-label text-sm uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all duration-200 hover:translate-x-1 block" href="#">Beranda</a></li>
+<li><a class="font-label text-sm uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all duration-200 hover:translate-x-1 block" href="#">Kendaraan</a></li>
+<li><a class="font-label text-sm uppercase tracking-widest text-orange-500 transition-all duration-200 hover:translate-x-1 block" href="#">Tentang</a></li>
+<li><a class="font-label text-sm uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all duration-200 hover:translate-x-1 block" href="#">Kontak</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline text-sm font-black text-zinc-900 dark:text-zinc-50 mb-6 uppercase tracking-widest">Legal</h4>
+<ul class="space-y-4">
+<li><a class="font-label text-sm uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all duration-200 hover:translate-x-1 block" href="#">Privacy Policy</a></li>
+<li><a class="font-label text-sm uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all duration-200 hover:translate-x-1 block" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline text-sm font-black text-zinc-900 dark:text-zinc-50 mb-6 uppercase tracking-widest">Ikuti Kami</h4>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center hover:bg-orange-500 hover:text-white transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-sm" data-icon="share">share</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center hover:bg-orange-500 hover:text-white transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-sm" data-icon="alternate_email">alternate_email</span>
+</div>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-20 pt-8 border-t border-zinc-200 dark:border-zinc-800 text-center">
+<p class="font-label text-sm uppercase tracking-widest text-zinc-400">© 2024 Kinetic Curator. All rights reserved.</p>
+</div>
+</footer>
+</body></html>
